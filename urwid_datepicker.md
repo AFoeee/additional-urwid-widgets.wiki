@@ -137,7 +137,7 @@ In the event that this code is a bit too complex, here are also some simpler exa
 
 ### Template
 
-The following examples focus on the creation of the DatePicker. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
+The following examples focus on the creation of the `DatePicker`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
