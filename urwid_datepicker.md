@@ -5,9 +5,11 @@ It seems that the python library `urwid` does not include a datepicker (state of
 
 
 ## 'DatePicker' constructor
+
 The constructor looks a bit scary at the first glance, because I tried to allow as many adjustments as possible. Actually, it is not really complex.
 
 ### Mandatory parameters
+
 * **`year`**: _int_  
 1 to 9999.
 
@@ -20,6 +22,7 @@ The constructor looks a bit scary at the first glance, because I tried to allow 
 These values represent the date which will be selected right after the initialization.
 
 ### Optional parameters
+
 * **`date_range`**: _[DatePicker.Range](#datepickerrange)_  
 Limits the date pool depending on the enum value.  
 The initial date is always within this pool.
@@ -75,20 +78,24 @@ Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_foc
 ## Enumerations
 
 ### KeyModifier
+
 Represents an additionally pressed key modifier.
 * Values: **_`NONE`_**, **_`SHIFT`_**, **_`META`_**, **_`CTRL`_**, **_`SHIFT_META`_**, **_`SHIFT_CTRL`_**, **_`META_CTRL`_** and **_`SHIFT_META_CTRL`_**.
 
 * **`prepend_to(key, separator=" ")`** adds the respective modifier before `key` and returns the result.
 
 ### DatePicker.Arrangement
+
 The possible arrangements of the picker.
 * Values: **_`DAY_MONTH_YEAR`_**, **_`MONTH_DAY_YEAR`_** and **_`YEAR_MONTH_DAY`_**.
 
 ### DatePicker.DayFormat
+
 Values that are translated into columns of the day picker.
 * Values: **_`DAY_OF_MONTH`_**, **_`DAY_OF_MONTH_TWO_DIGIT`_** and **_`WEEKDAY`_**.
 
 ### DatePicker.Range
+
 The selectable limits of the date pool.
 * Values: **_`ALL`_**, **_`ONLY_PAST`_** or **_`ONLY_FUTURE`_**.
 
@@ -97,6 +104,7 @@ The selectable limits of the date pool.
 
 
 ## Methods
+
 * **`get_date()`**:  
 Returns a `datetime.date` object.
 
@@ -109,18 +117,26 @@ A date that is out of range is also invalid.
 
 
 ## Navigation
+
 * By default, the modifier '**ctrl**' must be used in combination with the navigation keys so that the widget responds.
+
 * '**up**' (**↑**) or '**down**' (**↓**) to move one _step_length_.
+
 * '**page up**' or '**page down**' to move one _jump_length_.
+
 * '**home**' or '**end**' to jump to the corresponding end.
+
 
 ***
 
+
 ## Examples
+
 The stand alone example can also be executed and already includes an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
 ### Template
+
 The following examples focus on the creation of the DatePicker. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
 
     #! /usr/bin/env python3
@@ -159,40 +175,47 @@ The following examples focus on the creation of the DatePicker. They are actuall
 To quit the test program, use 'ctrl + c'.
 
 ### Minimal
+    
     DatePicker(2018, 10, 23,                             # Initial date: 23 October 2018
                highlight=("reveal_focus", None))         # By default, the focused picker is not highlighted.
 ![Demonstration of example 'Minimal'](https://i.imgur.com/ngppRFF.png)
 
 ### Limited range
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                date_range=DatePicker.Range.ONLY_FUTURE)  # Limits the date pool to future dates.
 ![Demonstration of example 'Limited Range'](https://i.imgur.com/91lDpuR.png)
 
 ### No KeyModifier
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                key_modifier=KeyModifier.NONE)
 
 ### Numerical months
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                month_names=[str(i) for i in range(13)])  # pass a list with strings
 ![Demonstration of example 'Numerical months'](https://i.imgur.com/lra1j36.png)
 
 ### Two digit day
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT])
 ![Demonstration of example 'Two digit day'](https://i.imgur.com/sIooSQ9.png)
 
 ### Arrange the pickers differently
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY)
 ![Demonstration of example 'Arrange the pickers differently'](https://i.imgur.com/vjFWfAF.png)
 
 ### ISO-8601
+
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                month_names=[str(i).zfill(2) for i in range(13)],
@@ -201,6 +224,7 @@ To quit the test program, use 'ctrl + c'.
 ![Demonstration of example 'ISO-8601'](https://i.imgur.com/xdRZFIL.png)
 
 ### Stylish
+
     DatePicker(2018, 10, 23,
                top_covered=("ᐃ",  "dp_barActive_focus", "dp_barActive_off_focus"),
                top_exposed=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
@@ -210,6 +234,7 @@ To quit the test program, use 'ctrl + c'.
 ![Demonstration of example "stylish"](https://i.imgur.com/nafB32m.png)
 
 ### Compact
+
     DatePicker(2018, 10, 23,
                highlight=("reveal_focus", None),
                month_names=[str(i) for i in range(13)],
@@ -222,6 +247,7 @@ To quit the test program, use 'ctrl + c'.
 ![Demonstration of example 'compact'](https://i.imgur.com/w26PwTJ.png)
 
 ### Other ratio
+
     DatePicker(2018, 10, 23,
                highlight=("reveal_focus", None),
                day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
@@ -232,6 +258,7 @@ To quit the test program, use 'ctrl + c'.
 ![Demonstration of example 'Other ratio'](https://i.imgur.com/geZj6UL.png)
 
 ### ISO-8601 + Styled + Compact
+
     DatePicker(2018, 10, 23,
                month_names=[str(i).zfill(2) for i in range(13)],
                day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
@@ -255,6 +282,7 @@ To quit the test program, use 'ctrl + c'.
 ## Implementation
 
 ### design decisions
+
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
 
 * The presentation of months and weekdays can be changed by passing alternative values (e.g. abbreviations or numerical representations).
@@ -269,6 +297,7 @@ The exception is when the date range is limited, because then the first or last 
 * Day picker and month picker are actually `IndicativeListBox` widgets. To mimic a selection widget, they are wrapped in a [urwid.BoxAdapter](http://urwid.org/reference/widget.html#urwid.BoxAdapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
 
 ### Internal methods
+
 * **`_generate_item(cols, *, align="center")`**: _list_like_object_, _str_  
 Returns a list item, which is used in the day picker and month picker.
 
