@@ -40,7 +40,7 @@ The [DatePicker.DayFormat](https://github.com/AFoeee/additional_urwid_widgets/wi
 Defines how the individual pickers are arranged.
 
 * **`key_modifier`**: _[KeyModifier](https://github.com/AFoeee/additional_urwid_widgets/wiki/datepicker/_edit#keymodifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, although `urwid.Pile` uses the arrow keys for navigation, too. For example, 'up' becomes 'ctrl up', and so on.
+Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though `urwid.Pile` uses the arrow keys for navigation, too. For example, 'up' becomes 'ctrl up', and so on.
 
 * **`return_unused_navigation_keystroke`**: _bool_  
 If the minimum has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
@@ -160,7 +160,7 @@ The following examples focus on the creation of the DatePicker. They are actuall
 To quit the test program, use 'ctrl + c'.
 
 ### Minimal
-    DatePicker(2018, 10, 23,                             # Initial date: 31 October 2018
+    DatePicker(2018, 10, 23,                             # Initial date: 23 October 2018
                highlight=("reveal_focus", None))         # By default, the focused picker is not highlighted.
 ![Demonstration of example 'Minimal'](https://i.imgur.com/ngppRFF.png)
 
@@ -261,7 +261,7 @@ To quit the test program, use 'ctrl + c'.
 
 * Since there are different needs regarding the appearance of the day picker, an iterable can be passed to `day_format`, which allows a customization of the presentation.
 
-* Since each year usually has the same number of months, there is a list of month values, which is more or less always used.  
+* Because each year usually has the same number of months, there is a list of month values, which is more or less always used.  
 The exception is when the date range is limited, because then the first or last year may have a shortened month list. This shortened list is generated at the beginning and used in the appropriate cases.
 
 * Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an `IntegerPicker` and generates the values only when they are needed.
