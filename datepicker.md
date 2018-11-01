@@ -1,5 +1,3 @@
-# datepicker
-
 It seems that the python library `urwid` does not include a datepicker (state of 2018). Therefore I wrote a (rudimentary) one.
 
 
