@@ -73,6 +73,7 @@ Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_foc
 
 
 ## Enumerations
+
 ### KeyModifier
 Represents an additionally pressed key modifier.
 * Values: **_`NONE`_**, **_`SHIFT`_**, **_`META`_**, **_`CTRL`_**, **_`SHIFT_META`_**, **_`SHIFT_CTRL`_**, **_`META_CTRL`_** and **_`SHIFT_META_CTRL`_**.
@@ -252,6 +253,7 @@ To quit the test program, use 'ctrl + c'.
 
 
 ## Implementation
+
 ### design decisions
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
 
