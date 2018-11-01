@@ -278,9 +278,9 @@ Returns a list of month items.
 * **`_generate_days(year, month)`**: _int_, _int_  
 Returns a list of day items. The appearance depends on the parameter `day_format`.
 
-* **`_year_has_changed(previous_year, current_year)`**: _int_, _int_  
+* **`_year_has_changed(previous_year, current_year)`**: _int_ or _None_, _int_ or _None_  
 Every time the year is changed, this method is called. It checks whether a shortened month list has to be set in the month picker and updates the day picker.
 
-* **`_month_has_changed(previous_position, current_position, *, previous_year=None)`**: _int_, _int_, _int_  
+* **`_month_has_changed(previous_position, current_position, *, previous_year=None)`**: _int_ or _None_, _int_ or _None_, _int_ or _None_  
 Every time the month is changed, this method is called. It updates the day picker.  
 The parameter `previous_year` is used when called from the method `_year_has_changed()`.
