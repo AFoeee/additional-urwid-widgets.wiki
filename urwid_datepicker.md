@@ -59,12 +59,12 @@ The space between each picker.
 * **`year_align`**, **`month_align`**, **`day_align`**, **`top_align`**, **`bottom_align`**: _str_  
 Text alignment mode – typically `'left'`, `'center'` or `'right'`
 
-* **`top_covered`**, **`top_exposed`**, **`bottom_covered`**, **`bottom_exposed`**: _iterable_  
+* **`top_covered`**, **`top_exposed`**, **`bottom_covered`**, **`bottom_exposed`**: _indexable_  
 Expects an iterable like `["text", "palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the bars depending on wheter the date picker widget has the focus or not, and the corresponding end is visible.  
   * `"text"` embraces UTF characters such as '▲' or '▼'.  
   * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`highlight`**: _iterable_  
+* **`highlight`**: _indexable_  
 Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the display part depending on wheter the date picker widget has the focus or not.  
   * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
 
