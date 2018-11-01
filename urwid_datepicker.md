@@ -20,7 +20,7 @@ The constructor looks a bit scary at the first glance, because I tried to allow 
 These values represent the date which will be selected right after the initialization.
 
 ### Optional parameters
-* **`date_range`**: _[DatePicker.Range](https://github.com/AFoeee/additional_urwid_widgets/wiki/datepicker/_edit#datepickerrange)_  
+* **`date_range`**: _[DatePicker.Range](#datepickerrange)_  
 Limits the date pool depending on the enum value.  
 The initial date is always within this pool.
 
@@ -32,12 +32,12 @@ The first element is ignored and only serves the purpose of making the index equ
 Expects something `indexable` with 7 `str` elements.
 
 * **`day_format`**: _iterable_  
-The [DatePicker.DayFormat](https://github.com/AFoeee/additional_urwid_widgets/wiki/datepicker/_edit#datepickerdayformat) values of the `iterable` are translated into columns of the day picker. For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Mi 31`.  
+The [DatePicker.DayFormat](#datepickerdayformat) values of the `iterable` are translated into columns of the day picker. For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Mi 31`.  
 
-* **`arrangement`**: _[DatePicker.Arrangement](https://github.com/AFoeee/additional_urwid_widgets/wiki/datepicker/_edit#datepickerarrangement)_  
+* **`arrangement`**: _[DatePicker.Arrangement](#datepickerarrangement)_  
 Defines how the individual pickers are arranged.
 
-* **`key_modifier`**: _[KeyModifier](https://github.com/AFoeee/additional_urwid_widgets/wiki/datepicker/_edit#keymodifier)_  
+* **`key_modifier`**: _[KeyModifier](#keymodifier)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though `urwid.Pile` uses the arrow keys for navigation, too. For example, 'up' becomes 'ctrl up', and so on.
 
 * **`return_unused_navigation_keystroke`**: _bool_  
