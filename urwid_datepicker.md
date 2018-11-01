@@ -41,7 +41,7 @@ The [DatePicker.DayFormat](#datepickerdayformat) values of the `iterable` are tr
 Defines how the individual pickers are arranged.
 
 * **`key_modifier`**: _[KeyModifier](#keymodifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though `urwid.Pile` uses the arrow keys for navigation, too. For example, 'up' becomes 'ctrl up', and so on.
+Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though the other widget uses the same keys for navigation. For example, 'up' becomes 'ctrl up', and so on.
 
 * **`return_unused_navigation_keystroke`**: _bool_  
 If the minimum has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
