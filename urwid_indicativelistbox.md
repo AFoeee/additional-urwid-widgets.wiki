@@ -13,7 +13,7 @@ Is simply passed to `urwid.ListBox`.
 
 ### Optional parameters
 
-* **`selected_position`**: _int_ or _str_  
+* **`selected_position`**: _int_ or _[Position](#indicativelistboxposition)_  
 Specifies which position is selected after the initialization. In addition to `int`, the values `"last"`, `"random"` and `"middle"` are also allowed.  
 If the specified position is invalid, the next valid position is selected.
 
@@ -55,6 +55,10 @@ Represents an additionally pressed key modifier.
 
 * **`prepend_to(key, separator=" ")`** adds the respective modifier before `key` and returns the result.
 
+### IndicativeListBox.Position
+        
+* Values: **_`LAST`_**, **_`MIDDLE`_**, **_`RANDOM`_**
+
 
 ***
 
@@ -91,12 +95,12 @@ Returns the selected position or `None` if the body is empty.
 * **`first_item_is_selected()`**, **`last_item_is_selected()`**:  
 Convenience method, that returns `True` if the corresponding list item is selected.
 
-* **`set_body(body, *, alternative_position=None)`**: _list_like_object_ or _urwid.ListWalker_, _int_ or _None_  
+* **`set_body(body, *, alternative_position=None)`**: _list_like_object_ or _urwid.ListWalker_, _int_ or _[Position](#indicativelistboxposition)_ or _None_  
 Swaps the old body with a new one. An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.
 It is also possible to specify an alternative position. If this position is invalid, the nearest valid position is selected.
 If `initialization_is_selection_change` was set in the constructor, this method triggers the hook `on_selection_change()`.
 
-* **`select_item(position)`**: _int_  
+* **`select_item(position)`**: _int_ or _[Position](#indicativelistboxposition)_ 
 Select the specified position. If the position is invalid, the nearest valid postion is selected.
 
 * **`select_first_item()`**, **`select_last_item()`**:  
