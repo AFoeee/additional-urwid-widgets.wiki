@@ -8,16 +8,15 @@ A [urwid.ListBox](http://urwid.org/reference/widget.html#urwid.ListBox) does not
 
 ### Mandatory parameters
 
-* **`body`**: _list_like_object_ or _urwid.ListWalker_  
-Is simply passed to `urwid.ListBox`.
+* **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
+Contains the list items and is simply passed to the wrapped `urwid.ListBox`.
 
 ### Optional parameters
 
-* **`selected_position`**: _int_ or _[Position](#indicativelistboxposition)_  
-Specifies which position is selected after the initialization. In addition to `int`, the values `"last"`, `"random"` and `"middle"` are also allowed.  
-If the specified position is invalid, the next valid position is selected.
+* **`selected_position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
+Specifies the initial position. If the specified position is invalid, the next valid position is selected.
 
-* **`on_selection_change`**: _callable_  or _None_  
+* **`on_selection_change`**: _callable_ / _None_  
 A hook which is triggered when the selection changes.
 
 * **`initialization_is_selection_change`**: _bool_  
@@ -37,7 +36,7 @@ Expects an iterable like `["text", "palette_item_when_focus", "palette_item_when
   * `"text"` embraces UTF characters such as '▲' or '▼'.  
   * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`highlight_off_focus`**: _str_ or None  
+* **`highlight_off_focus`**: _str_ / _None_  
 If the corresponding list item has a different appearance defined while focused, the selected list item is usually only highlighted as long as the `urwid.ListBox` has the focus.  
 This parameter defines a color scheme that highlights the selected list entry if the widget does not have the focus.
 
@@ -56,7 +55,9 @@ Represents an additionally pressed key modifier.
 * **`prepend_to(key, separator=" ")`** adds the respective modifier before `key` and returns the result.
 
 ### IndicativeListBox.Position
-        
+
+These values can be passed to methods which select list items, instead of a concrete int.
+
 * Values: **_`LAST`_**, **_`MIDDLE`_**, **_`RANDOM`_**
 
 
@@ -163,7 +164,8 @@ To quit the test program, use 'ctrl + c'.
 
 ![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
 
-If there are not at least 3 rows, the placeholder is shown instead.
+If there are not at least 3 rows, the placeholder is shown instead.  
+
 ![Demonstration of placeholder for 'Minimal'](https://i.imgur.com/Bbwh4z7.png)
 
 ### Styled
@@ -212,7 +214,8 @@ To quit the test program, use 'ctrl + c'.
 
 ![Demonstration of example 'Styled'](https://i.imgur.com/EOE4uNT.png)
 
-If there are not at least 3 rows, the placeholder is shown instead.
+If there are not at least 3 rows, the placeholder is shown instead.  
+
 ![Demonstraion of placeholder for 'Styled'](https://i.imgur.com/JZPCO3x.png)
 
 ### Styled in context with other widgets
@@ -267,7 +270,7 @@ If there are not at least 3 rows, the placeholder is shown instead.
     TestApp().start()
 
 Press additionally 'ctrl'.  
-To quit the test program, use 'ctrl + c'.
+To quit the test program, use 'ctrl + c'.  
 
 ![Demonstraion of example 'Styled in context with other widgets'](https://i.imgur.com/83lf81k.png)
     
