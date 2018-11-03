@@ -38,7 +38,7 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
 * **`top_covered`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar depending on whether the widget has the focus or not.  
-Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
+Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
   * `"text"` embraces UTF characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
@@ -59,7 +59,7 @@ See parameter `top_align`.
 
 * **`placeholder`**`= ("Not enough space to display this widget.", None, None)`:  _indexable_  
 Defines the appearance of the placeholder depending on whether the widget has the focus or not.  
-Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
+Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
   * `"text"` can be any `str`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
