@@ -64,6 +64,7 @@ Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_w
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`highlight_off_focus`**`= None`: _str_ / _None_  
+Can be `None` or a `str` that corresponds to a palette entry.  
 Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)
 
 
