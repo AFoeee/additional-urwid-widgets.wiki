@@ -6,7 +6,7 @@ Not every combination of modifier and key is useful.
 ***
 
 
-# Values:
+## Values:
 
 * **_`NONE`_** represents **no modifier**  
 * **_`SHIFT`_** represents **shift**  
@@ -18,7 +18,7 @@ Not every combination of modifier and key is useful.
 * **_`SHIFT_META_CTRL`_** represents **shift + alt + control**  
 
 
-# Methods
+## Methods
 * **`prepend_to(key, separator=" ")`** -> _str_  
 Adds the respective modifier in front of `key` and returns the result.
   * **`key`**: _str_  
