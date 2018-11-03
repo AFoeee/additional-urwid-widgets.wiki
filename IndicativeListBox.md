@@ -1,24 +1,24 @@
-A [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added a bar at the top and bottom to indicate hidden items.  
+A [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden items.  
 
 ![Demonstration of IndicativeListBox](https://i.imgur.com/rUH5HlD.png)
 
-In addition, the behavior has been changed so that the widget is more useful in combination with containers (such as [`urwid.Pile`](http://urwid.org/reference/widget.html#urwid.Pile)).
+In addition, the behavior has been changed so that the widget is more useful in combination with (vertical) containers such as [`urwid.Pile`](http://urwid.org/reference/widget.html#urwid.Pile).
 
 
 ***
 
 
-## `IndicativeListBox` constructor
+## Constructor
 
 ### Mandatory parameters
 
 * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
-Does contain the list items and is simply passed to the wrapped `urwid.ListBox`.
+Does contain the list items and is simply passed to the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox).
 
 ### Optional parameters
 
 * **`selected_position`**`= 0`: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
-Specifies the initial position. If the specified position is invalid, the next valid position is selected.
+Specifies the initial position. If the specified position is out of range, the next valid position is selected.
 
 * **`on_selection_change`**`= None`: _callable_ / _None_  
 A hook which is triggered when the selection changes.
@@ -28,7 +28,7 @@ If `True`, the hook is executed right after the initialization and every time `s
 
 * **`key_modifier`**`= KeyModifier.NONE`: _[KeyModifier](../KeyModifier)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. For example, `"up"` becomes `"ctrl up"`.  
-That way the widget can be used in containers, even though these do use the same keys for navigation.
+That way the widget can be used in containers, even though those do use the same keys for navigation.
 
 * **`return_unused_navigation_keystroke`**`= True`: _bool_  
 If the list item at the top is selected and you navigate further upwards, the keystroke is normally not swallowed by the list box, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
@@ -37,7 +37,7 @@ If the list item at the top is selected and you navigate further upwards, the ke
 Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
 * **`top_covered`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar depending on wheter the widget has the focus or not.  
+Defines the appearance of the bar depending on whether the widget has the focus or not.  
 Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
   * `"text"` embraces UTF characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
@@ -58,13 +58,14 @@ See parameter `top_covered`.
 See parameter `top_align`.
 
 * **`placeholder`**`= ("Not enough space to display this widget.", None, None)`:  _indexable_  
-Defines the appearance of the placeholder depending on wheter the widget has the focus or not.  
+Defines the appearance of the placeholder depending on whether the widget has the focus or not.  
 Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
   * `"text"` can be any `str`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`highlight_off_focus`**`= None`: _str_ / _None_  
 Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)
+
 
 ***
 
@@ -73,81 +74,125 @@ Defines the color scheme of the selected list item when the widget does not have
 
 ### IndicativeListBox.Position
 
-These values can be passed to methods which select list items, instead of a concrete int.
+These values can be passed instead of a int to methods which select list items.  
 
-* Values: **_`LAST`_**, **_`MIDDLE`_**, **_`RANDOM`_**
+#### Values:
+
+* **_`LAST`_**  represents the last valid index.
+* **_`MIDDLE`_** represents an index in the middle of the body.
+* **_`RANDOM`_** represents a random index.
 
 
 ***
 
 
 ## Methods
-* **`get_body()`**:  
-Returns the `urwid.ListWalker` of the wrapped `urwid.ListBox`.
 
-* **`body_length()`**:  
-Convenience method, that returns the number of elements in the body as `int`.
+* **`get_body()`** -> _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
+Returns the body of the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox).
 
-* **`rearmost_position()`**:  
-Convenience method that returns the the last valid index as `int`.  
-If the body is empty, it returns '-1'.
+* **`body_length()`** -> _int_  
+Convenience method, that returns the number of elements in the body.  
+If the body is empty, it returns `0`.
 
-* **`body_is_empty()`**:  
+* **`rearmost_position()`** -> _int_  
+Convenience method, that returns the the last valid index.  
+If the body is empty, it returns `-1`.
+
+* **`body_is_empty()`** -> _bool_  
 Convenience method, that returns `True` if the body contains no elements.
 
-* **`position_is_valid(position)`**: _int_  
+* **`position_is_valid(position)`** -> _bool_  
 Convenience method, that returns `True` if the passed position is a valid index.
+  * **`position`**: _int_
 
-* **`get_item(position)`**: _int_  
+* **`get_item(position)`** -> _some_urwid_widget_ / _None_  
 Returns the list item at the specified position or `None` if there is no such item.
+  * **`position`**: _int_
 
-* **`get_first_item()`**, **`get_last_item()`**:  
-Convenience method, that returns the corresponding list item or `None` if there is no such item.
+* **`get_first_item()`** -> _some_urwid_widget_ / _None_  
+Convenience method, that returns the first list item or `None` if the body is empty.
 
-* **`get_selected_item()`**:  
+* **`get_last_item()`** -> _some_urwid_widget_ / _None_  
+Convenience method, that returns the last list item or `None` if the body is empty.
+
+* **`get_selected_item()`** -> _some_urwid_widget_ / _None_  
 Returns the selected list item or `None` if the body is empty.
 
-* **`get_selected_position()`**:  
+* **`get_selected_position()`** -> _int_ / _None_  
 Returns the selected position or `None` if the body is empty.
 
-* **`first_item_is_selected()`**, **`last_item_is_selected()`**:  
-Convenience method, that returns `True` if the corresponding list item is selected.
+* **`first_item_is_selected()`** -> _bool_  
+Convenience method, that returns `True` if the first list item is selected.
 
-* **`set_body(body, *, alternative_position=None)`**: _list_like_object_ or _urwid.ListWalker_, _int_ or _[Position](#indicativelistboxposition)_ or _None_  
-Swaps the old body with a new one. An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.
-It is also possible to specify an alternative position. If this position is invalid, the nearest valid position is selected.
-If `initialization_is_selection_change` was set in the constructor, this method triggers the hook `on_selection_change()`.
+* **`last_item_is_selected()`** -> _bool_  
+Convenience method, that returns `True` if the last list item is selected.
 
-* **`select_item(position)`**: _int_ or _[Position](#indicativelistboxposition)_ 
-Select the specified position. If the position is invalid, the nearest valid postion is selected.
+* **`set_body(body, *, alternative_position=None)`** -> _None_  
+Swaps the old body with a new one.  
+An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.  
+It's also possible to specify an alternative position. If this position is out of range, the nearest valid position is selected.  
+If `initialization_is_selection_change` was set in the constructor, this method triggers the hook `on_selection_change`.
+  * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_
+  * **`alternative_position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_ / _None_  
 
-* **`select_first_item()`**, **`select_last_item()`**:  
-Convenience method, that selects the corresponding list item.
+* **`select_item(position)`** -> _None_  
+Select the specified position. If the position is out of range, the nearest valid postion is selected.
+  * **`position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_
 
+* **`select_first_item()`** -> _None_  
+Convenience method, that selects the first list item.
+
+* **`select_last_item()`** -> _None_  
+Convenience method, that selects the last list item.
+
+## Internal methods
+
+* **`render(size, focus=False)`** -> _[urwid.Canvas](http://urwid.org/reference/canvas.html#urwid.Canvas)_  
+Has been overridden to perform the appearance update and add the bars.
+  * **`size`**: _iterable_
+  * **`focus`**: _bool_
+
+* **`keypress(size, key)`** -> _str_ / _None_  
+Has been overridden to interpret additional keys and, if necessary, swallow unused keystrokes.
+  * **`size`**: _iterable_
+  * **`key`**: _str_
+
+* **`_pass_to_original_widget(size, key)`** -> _str_ / _None_  
+Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) and, if necessary, swallows the result.
+  * **`size`**: _iterable_
+  * **`key`**: _str_
+
+* **`_get_nearest_valid_position(position)`** -> _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
+If the position is in range, it will be returned. If it is out of range, the nearest valid position will be returned.
+  * **`position`**: _int_
+
+* **`_reset_highlighting()`** -> None  
+Resets the highlighted list item to its original value and causes the highlighting to be set again the next time `render()` is called.
 
 
 ***
 
 
-## Navigation
+# Navigation
 
-* '**up**' (**↑**) or '**down**' (**↓**) to move one line.
+* **`"up"`** (**↑**) or **`"down"`** (**↓**) to move one line.
 
-* '**page up**' or '**page down**' to move one list box length.
+* **`"page up"`** or **`"page down"`** to move one list box length.
 
-* '**home**' or '**end**' to jump to the corresponding end.
+* **`"home"`** or **`"end"`** to jump to the corresponding end.
 
-* The behavior can be changed by passing a `KeyModifier` so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `key_modifier` of the constructor.
+* The behavior can be changed by passing a [`KeyModifier`](../KeyModifier) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `key_modifier` of the constructor.
 
 
 ***
 
 
-## Examples
+# Examples
 The stand alone example can also be executed and already includes an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
-### Minimal
+## Minimal
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
@@ -162,7 +207,7 @@ In the event that this code is a bit too complex, here are also some simpler exa
     class TestApp(object):
         def __init__(self):
             # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of an simple list-like object you can/should create a 'urwid.ListWalker'.
+            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
             body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
 
             listbox = IndicativeListBox(body)
@@ -177,15 +222,16 @@ In the event that this code is a bit too complex, here are also some simpler exa
     # run TestApp
     TestApp().start()
 
-To quit the test program, use 'ctrl + c'.
-
 ![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
 
-If there are not at least 3 rows, the placeholder is shown instead.  
+If there are not at least 3 rows available, the placeholder is shown instead.  
 
 ![Demonstration of placeholder for 'Minimal'](https://i.imgur.com/Bbwh4z7.png)
 
-### Styled
+To quit the test program, use **ctrl + c**.
+
+
+## Styled
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
@@ -207,7 +253,7 @@ If there are not at least 3 rows, the placeholder is shown instead.
     class TestApp(object):
         def __init__(self):
             # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of an simple list-like object you can/should create a 'urwid.ListWalker'.
+            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
             body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
 
             listbox = IndicativeListBox(body,
@@ -227,15 +273,16 @@ If there are not at least 3 rows, the placeholder is shown instead.
     # run TestApp
     TestApp().start()
 
-To quit the test program, use 'ctrl + c'.
-
 ![Demonstration of example 'Styled'](https://i.imgur.com/EOE4uNT.png)
 
-If there are not at least 3 rows, the placeholder is shown instead.  
+If there are not at least 3 rows available, the placeholder is shown instead.  
 
 ![Demonstraion of placeholder for 'Styled'](https://i.imgur.com/JZPCO3x.png)
 
-### Styled in context with other widgets
+To quit the test program, use **ctrl + c**.
+
+
+## Styled version in context with other widgets
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
@@ -257,7 +304,7 @@ If there are not at least 3 rows, the placeholder is shown instead.
     class TestApp(object):
         def __init__(self):
             # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of an simple list-like object you can/should create a 'urwid.ListWalker'.
+            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
             body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
 
             listbox = IndicativeListBox(body,
@@ -286,56 +333,38 @@ If there are not at least 3 rows, the placeholder is shown instead.
     # run TestApp
     TestApp().start()
 
-Press additionally 'ctrl'.  
-To quit the test program, use 'ctrl + c'.  
-
 ![Demonstraion of example 'Styled in context with other widgets'](https://i.imgur.com/83lf81k.png)
-    
+
+The `IndicativeListBox`does only respond if you press **ctrl** in addition to the navigation keys.  
+To quit the test program, use **ctrl + c**.
+
 
 ***
 
 
-## Implementation
+# Implementation
 
-### design decisions
+## Design decisions
 
 * If the selection changes and a callable was passed to the constructor, a hook is executed.
-Optionally, the initialization and `set_body ()` can also be considered as a selection change.
+Optionally, the initialization and `set_body()` can also be considered as a selection change.
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`KeyModifier`](../KeyModifier) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`"up"` -> `"ctrl up"`)
 
-* `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed without allowing the focus to move to the next widget.
+* `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed down without allowing the focus to move to the next widget.
 
-* Every widget in `body` is wrapped in an `urwid.AttrMap`. That way off-focus highlighting is enabled.
+* Every widget in `body` is wrapped in an [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap). That way off-focus highlighting is enabled.
 
 * The highlighting in `urwid` is bound to the focus. This means that the selected item is only distinguishable as long as the widget has the focus.  
-Therefore, the off-focus highlighting is implemented by temporarily change the color scheme of the selected item. This change is reversed as soon as the widget has the focus again, because then the regular highlighting takes effect.
+Therefore, the off-focus highlighting is implemented by temporarily changing the color scheme of the selected item. This change is reversed as soon as the widget has the focus again, because then the regular highlighting takes effect.
 
-* For convenience, invalid positions do not result in exceptions when selecting. Instead, the nearest valid position is used.  
-Negative values result in 0. Too large values result in the last index.
+* For convenience, positions that are out of range do not result in exceptions when selecting. Instead, the nearest valid position is used. (Negative values result in 0. Too large values result in the last index.)
 
-* The bars indicating that some elements are currently out of view are really just `urwid.Text` widgets.
+* The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets.
 
-* The minimum requirement for `IndicativeListBox`are ate least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
+* The minimum requirement for `IndicativeListBox`are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
 If fewer lines are available, a placeholder is displayed instead.
 
 * When the placeholder is displayed, all keystrokes are returned so that they can be interpreted by other widgets.
 
 * The change of the appearance takes place in the `render ()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
-
-### Internal methods
-* **`render(size, focus=False)`**: _iterable_, _bool_  
-Has been overridden to perform the appearance update and add the bars.
-
-* **`keypress(size, key)`**: _iterable_, _str_  
-Has been overridden to interpret additional keys and, if necessary, to swallow unused keystrokes.
-
-* **`_pass_to_original_widget(size, key)`**: _iterable_, _str_  
-Passes keystrokes to the original `urwid.ListBox` and swaps unused ones if necessary.
-
-* **`_get_nearest_valid_position(position)`**: _int_  
-Expects a position or one of the values "last", "random", "middle".  
-If the position is valid, it will be returned. If invalid, the nearest valid position will be returned.
-
-* **`_reset_highlighting()`**:  
-resets the highlighted list item to its original value.
