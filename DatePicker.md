@@ -1,12 +1,12 @@
-It seems that the python library `urwid` does not include a datepicker (state of 2018). Therefore I wrote a (rudimentary) one.
+It seems that the python library `urwid` does not include a date picker (state of 2018). Therefore I wrote a (rudimentary) one.
+
+![Demonstration of DatePicker](https://i.imgur.com/ngppRFF.png)
 
 
 ***
 
 
-## 'DatePicker' constructor
-
-The constructor looks a bit scary at the first glance, because I tried to allow as many adjustments as possible. Actually, it is not really complex.
+## Constructor
 
 ### Mandatory parameters
 
@@ -23,51 +23,78 @@ These values represent the date which will be selected right after the initializ
 
 ### Optional parameters
 
-* **`date_range`**: _[DatePicker.Range](#datepickerrange)_  
+* **`date_range`**`= DatePicker.Range.ALL`: _[DatePicker.Range](#datepickerrange)_  
 Limits the date pool depending on the enum value.  
 The initial date is always within this pool.
 
-* **`month_names`**: _indexable_  
+* **`month_names`**`= calendar.month_name`: _indexable_  
 Expects something `indexable` with 13 `str` elements.  
 The first element is ignored and only serves the purpose of making the index equal to the numeric representation of a month ('January' corresponds to '1', and so on).
 
-* **`day_names`**: _indexable_  
+* **`day_names`**`= calendar.day_abbr`: _indexable_  
 Expects something `indexable` with 7 `str` elements.
 
-* **`day_format`**: _iterable_  
+* **`day_format`**`= (DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH)`: _iterable_  
 The [DatePicker.DayFormat](#datepickerdayformat) values of the `iterable` are translated into columns of the day picker. For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Mi 31`.  
 
-* **`arrangement`**: _[DatePicker.Arrangement](#datepickerarrangement)_  
+* **`arrangement`**`= DatePicker.Arrangement.DAY_MONTH_YEAR`: _[DatePicker.Arrangement](#datepickerarrangement)_  
 Defines how the individual pickers are arranged.
 
-* **`key_modifier`**: _[KeyModifier](#keymodifier)_  
+* **`key_modifier`**`= KeyModifier.CTRL`: _[KeyModifier](../keymodifier)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though the other widget uses the same keys for navigation. For example, 'up' becomes 'ctrl up', and so on.
 
-* **`return_unused_navigation_keystroke`**: _bool_  
+* **`return_unused_navigation_keystroke`**`= False`: _bool_  
 If the minimum has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
 
-* **`year_jump_length`**: _int_  
+* **`year_jump_length`**`= 50`: _int_  
 The year picker is changed by this value when 'page up' or 'page down' is pressed.
 
-* **`min_width_each_picker`**: _int_  
+* **`min_width_each_picker`**`= 9`: _int_  
 Minimum width for each picker.
 
-* **`width_day_picker`**, **`width_month_picker`**, **`width_year_picker`**: _iterable_  
+* **`width_year_picker`**`= ("weight", 1)`: _iterable_  
 Expects one of the following structures: `[]`, `[int_width]` or `['weight', int_weight]`.  
 See also parameter `widget_list` of [urwid.Columns](http://urwid.org/reference/widget.html#urwid.Columns), for additional information.
 
-* **`space_between`**: _int_  
+* **`width_month_picker`**`= ("weight", 1)`: _iterable_  
+See parameter `width_year_picker`.
+
+* **`width_day_picker`**`= ("weight", 1)`: _iterable_  
+See parameter `width_year_picker`.
+
+* **`space_between`**`= 2`: _int_  
 The space between each picker.
 
-* **`year_align`**, **`month_align`**, **`day_align`**, **`top_align`**, **`bottom_align`**: _str_  
+* **`year_align`**`= "center"`: _str_  
 Text alignment mode – typically `'left'`, `'center'` or `'right'`
 
-* **`top_covered`**, **`top_exposed`**, **`bottom_covered`**, **`bottom_exposed`**: _indexable_  
+* **`month_align`**`= "center"`: _str_  
+See parameter `year_align`.
+
+* **`day_align`**`= "center"`: _str_  
+See parameter `year_align`.
+
+* **`top_align`**`= "center"`: _str_  
+See parameter `year_align`.
+
+* **`top_covered`**`= ("▲", None, None)`: _indexable_  
 Expects an iterable like `["text", "palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the bars depending on wheter the date picker widget has the focus or not, and the corresponding end is visible.  
   * `"text"` embraces UTF characters such as '▲' or '▼'.  
   * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`highlight`**: _indexable_  
+* **`top_exposed`**`= ("───", None, None)`: _indexable_  
+See parameter `top_covered`.
+
+* **`bottom_align`**`= "center"`: _str_  
+See parameter `year_align`.
+
+* **`bottom_covered`**`= ("▼", None, None)`: _indexable_  
+See parameter `top_covered`.
+
+* **`bottom_exposed`**`= ("───", None, None)`: _indexable_  
+See parameter `top_covered`.
+
+* **`highlight`**`= (None, None)`: _indexable_  
 Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the display part depending on wheter the date picker widget has the focus or not.  
   * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
 
@@ -77,27 +104,35 @@ Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_foc
 
 ## Enumerations
 
-### KeyModifier
-
-Represents an additionally pressed key modifier.
-* Values: **_`NONE`_**, **_`SHIFT`_**, **_`META`_**, **_`CTRL`_**, **_`SHIFT_META`_**, **_`SHIFT_CTRL`_**, **_`META_CTRL`_** and **_`SHIFT_META_CTRL`_**.
-
-* **`prepend_to(key, separator=" ")`** adds the respective modifier before `key` and returns the result.
-
 ### DatePicker.Arrangement
 
 The possible arrangements of the picker.
-* Values: **_`DAY_MONTH_YEAR`_**, **_`MONTH_DAY_YEAR`_** and **_`YEAR_MONTH_DAY`_**.
+
+#### Values: 
+
+* **_`DAY_MONTH_YEAR`_**
+* **_`MONTH_DAY_YEAR`_**
+* **_`YEAR_MONTH_DAY`_**
 
 ### DatePicker.DayFormat
 
 Values that are translated into columns of the day picker.
-* Values: **_`DAY_OF_MONTH`_**, **_`DAY_OF_MONTH_TWO_DIGIT`_** and **_`WEEKDAY`_**.
+
+#### Values:
+
+* **_`DAY_OF_MONTH`_**
+* **_`DAY_OF_MONTH_TWO_DIGIT`_**
+* **_`WEEKDAY`_**
 
 ### DatePicker.Range
 
 The selectable limits of the date pool.
-* Values: **_`ALL`_**, **_`ONLY_PAST`_** or **_`ONLY_FUTURE`_**.
+
+#### Values:
+
+* **_`ALL`_**
+* **_`ONLY_PAST`_**
+* **_`ONLY_FUTURE`_**
 
 
 ***
@@ -105,18 +140,50 @@ The selectable limits of the date pool.
 
 ## Methods
 
-* **`get_date()`**:  
+* **`get_date()`** -> _datetime.date_  
 Returns a `datetime.date` object.
 
-* **`set_date(year, month, date)`**: _int_, _int_, _int_  
+* **`set_date(year, month, day)`** -> _None_  
 If the passed date is valid, it is selected. Otherwise, a `ValueError` is thrown.  
 A date that is out of range is also invalid.
+  * **`year`**: _int_
+  * **`month`**: _int_
+  * **`day`**: _int_
+
+## Internal methods
+
+* **`_generate_item(cols, *, align="center")`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+Returns a list item, which is used in the day picker and month picker.
+  * **`cols`**: _list_like_object_
+  * **`align`**: _str_ 
+
+* **`_generate_months(start=1, end=12)`** -> _list_  
+Returns a list of month items.
+  * **`start`**: _int_
+  * **`end`**: _int_
+
+* **`_generate_days(year, month)`** -> _list_   
+Returns a list of day items. The appearance depends on the parameter `day_format`.
+  * **`year`**: _int_
+  * **`month`**: _int_
+
+* **`_year_has_changed(previous_year, current_year)`** -> _None_  
+Every time the year is changed, this method is called. It checks whether a shortened month list has to be set in the month picker and updates the day picker.
+  * **`previous_year`**: _int_ / _None_
+  * **`current_year`**: _int_ / _None_
+
+* **`_month_has_changed(previous_position, current_position, *, previous_year=None)`** -> _None_  
+Every time the month is changed, this method is called. It updates the day picker.  
+The parameter `previous_year` is used when called from the method `_year_has_changed()`.
+  * **`previous_position`**: _int_ / _None_
+  * **`current_position`**: _int_ / _None_
+  * **`previous_year`**: _int_ / _None_
 
 
 ***
 
 
-## Navigation
+# Navigation
 
 * By default, the modifier '**ctrl**' must be used in combination with the navigation keys so that the widget responds.
 
@@ -130,12 +197,12 @@ A date that is out of range is also invalid.
 ***
 
 
-## Examples
+# Examples
 
 The stand alone example can also be executed and already includes an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
-### Template
+## Template
 
 The following examples focus on the creation of the `DatePicker`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
 
@@ -174,47 +241,47 @@ The following examples focus on the creation of the `DatePicker`. They are actua
 
 To quit the test program, use 'ctrl + c'.
 
-### Minimal
+## Minimal
     
     DatePicker(2018, 10, 23,                             # Initial date: 23 October 2018
                highlight=("reveal_focus", None))         # By default, the focused picker is not highlighted.
 ![Demonstration of example 'Minimal'](https://i.imgur.com/ngppRFF.png)
 
-### Limited range
+## Limited range
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                date_range=DatePicker.Range.ONLY_FUTURE)  # Limits the date pool to future dates.
 ![Demonstration of example 'Limited Range'](https://i.imgur.com/91lDpuR.png)
 
-### No KeyModifier
+## No KeyModifier
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                key_modifier=KeyModifier.NONE)
 
-### Numerical months
+## Numerical months
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                month_names=[str(i) for i in range(13)])  # pass a list with strings
 ![Demonstration of example 'Numerical months'](https://i.imgur.com/lra1j36.png)
 
-### Two digit day
+## Two digit day
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT])
 ![Demonstration of example 'Two digit day'](https://i.imgur.com/sIooSQ9.png)
 
-### Arrange the pickers differently
+## Arrange the pickers differently
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
                arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY)
 ![Demonstration of example 'Arrange the pickers differently'](https://i.imgur.com/vjFWfAF.png)
 
-### ISO-8601
+## ISO-8601
 
     DatePicker(2018, 10, 23,                          
                highlight=("reveal_focus", None),
@@ -223,7 +290,7 @@ To quit the test program, use 'ctrl + c'.
                arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY)
 ![Demonstration of example 'ISO-8601'](https://i.imgur.com/xdRZFIL.png)
 
-### Stylish
+## Stylish
 
     DatePicker(2018, 10, 23,
                top_covered=("ᐃ",  "dp_barActive_focus", "dp_barActive_off_focus"),
@@ -233,7 +300,7 @@ To quit the test program, use 'ctrl + c'.
                highlight=("dp_highlight_focus", "dp_highlight_off_focus"))
 ![Demonstration of example "stylish"](https://i.imgur.com/nafB32m.png)
 
-### Compact
+## Compact
 
     DatePicker(2018, 10, 23,
                highlight=("reveal_focus", None),
@@ -246,7 +313,7 @@ To quit the test program, use 'ctrl + c'.
                space_between=1)
 ![Demonstration of example 'compact'](https://i.imgur.com/w26PwTJ.png)
 
-### Other ratio
+## Other ratio
 
     DatePicker(2018, 10, 23,
                highlight=("reveal_focus", None),
@@ -257,7 +324,7 @@ To quit the test program, use 'ctrl + c'.
                width_year_picker=["weight", 2])
 ![Demonstration of example 'Other ratio'](https://i.imgur.com/geZj6UL.png)
 
-### ISO-8601 + Styled + Compact
+## ISO-8601 + Styled + Compact
 
     DatePicker(2018, 10, 23,
                month_names=[str(i).zfill(2) for i in range(13)],
@@ -279,9 +346,9 @@ To quit the test program, use 'ctrl + c'.
 ***
 
 
-## Implementation
+# Implementation
 
-### design decisions
+## Design decisions
 
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
 
@@ -295,21 +362,3 @@ The exception is when the date range is limited, because then the first or last 
 * Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an `IntegerPicker` and generates the values only when they are needed.
 
 * Day picker and month picker are actually `IndicativeListBox` widgets. To mimic a selection widget, they are wrapped in a [urwid.BoxAdapter](http://urwid.org/reference/widget.html#urwid.BoxAdapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
-
-### Internal methods
-
-* **`_generate_item(cols, *, align="center")`**: _list_like_object_, _str_  
-Returns a list item, which is used in the day picker and month picker.
-
-* **`_generate_months(start=1, end=12)`**: _int_, _int_  
-Returns a list of month items.
-
-* **`_generate_days(year, month)`**: _int_, _int_  
-Returns a list of day items. The appearance depends on the parameter `day_format`.
-
-* **`_year_has_changed(previous_year, current_year)`**: _int_ or _None_, _int_ or _None_  
-Every time the year is changed, this method is called. It checks whether a shortened month list has to be set in the month picker and updates the day picker.
-
-* **`_month_has_changed(previous_position, current_position, *, previous_year=None)`**: _int_ or _None_, _int_ or _None_, _int_ or _None_  
-Every time the month is changed, this method is called. It updates the day picker.  
-The parameter `previous_year` is used when called from the method `_year_has_changed()`.
