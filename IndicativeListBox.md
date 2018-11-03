@@ -77,7 +77,7 @@ Can be `None` or a `str` that corresponds to a palette entry.
 
 These values can be passed instead of a int to methods which select list items.  
 
-#### Values:
+###### Values:
 
 * **_`LAST`_**  represents the last valid index.
 * **_`MIDDLE`_** represents an index in the middle of the body.
