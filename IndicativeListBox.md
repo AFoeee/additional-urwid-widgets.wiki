@@ -1,58 +1,75 @@
-A [urwid.ListBox](http://urwid.org/reference/widget.html#urwid.ListBox) does not allow you to tell at a glance whether items are hidden due to limited space. Therefore I've added a bar at the top and bottom of the list box to indicate hidden elements.
+A [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added a bar at the top and bottom to indicate hidden items.  
+
+![Demonstration of IndicativeListBox](https://i.imgur.com/rUH5HlD.png)
+
+In addition, the behavior has been changed so that the widget is more useful in combination with containers (such as [`urwid.Pile`](http://urwid.org/reference/widget.html#urwid.Pile)).
 
 
 ***
 
 
-## 'IndicativeListBox' constructor
+## `IndicativeListBox` constructor
 
 ### Mandatory parameters
 
 * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
-Contains the list items and is simply passed to the wrapped `urwid.ListBox`.
+Does contain the list items and is simply passed to the wrapped `urwid.ListBox`.
 
 ### Optional parameters
 
-* **`selected_position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
+* **`selected_position`**`= 0`: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
 Specifies the initial position. If the specified position is invalid, the next valid position is selected.
 
-* **`on_selection_change`**: _callable_ / _None_  
+* **`on_selection_change`**`= None`: _callable_ / _None_  
 A hook which is triggered when the selection changes.
 
-* **`initialization_is_selection_change`**: _bool_  
+* **`initialization_is_selection_change`**`= False`: _bool_  
 If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
 
-* **`key_modifier`**: _[KeyModifier](#keymodifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though the other widget uses the same keys for navigation. For example, 'up' becomes 'ctrl up', and so on.
+* **`key_modifier`**`= KeyModifier.NONE`: _[KeyModifier](../KeyModifier)_  
+Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. For example, `"up"` becomes `"ctrl up"`.  
+That way the widget can be used in containers, even though these do use the same keys for navigation.
 
-* **`return_unused_navigation_keystroke`**: _bool_  
+* **`return_unused_navigation_keystroke`**`= True`: _bool_  
 If the list item at the top is selected and you navigate further upwards, the keystroke is normally not swallowed by the list box, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
 
-* **`top_align`**, **`bottom_align`**, **`placeholder_align`**: _str_  
-Text alignment mode – typically `'left'`, `'center'` or `'right'`
+* **`top_align`**`= "center"`: _str_  
+Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
-* **`top_covered`**, **`top_exposed`**, **`bottom_covered`**, **`bottom_exposed`**, **`placeholder`**:  _indexable_  
-Expects an iterable like `["text", "palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme depending on wheter the widget has the focus or not.  
-  * `"text"` embraces UTF characters such as '▲' or '▼'.  
-  * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
+* **`top_covered`**`= ("▲", None, None)`: _indexable_  
+Defines the appearance of the bar depending on wheter the widget has the focus or not.  
+Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
+  * `"text"` embraces UTF characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
+  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`highlight_off_focus`**: _str_ / _None_  
-If the corresponding list item has a different appearance defined while focused, the selected list item is usually only highlighted as long as the `urwid.ListBox` has the focus.  
-This parameter defines a color scheme that highlights the selected list entry if the widget does not have the focus.
+* **`top_exposed`**`= ("───", None, None)`: _indexable_  
+See parameter `top_covered`.
 
+* **`bottom_align`**`= "center"`: _str_  
+See parameter `top_align`.
+
+* **`bottom_covered`**`= ("▼", None, None)`: _indexable_  
+See parameter `top_covered`.
+
+* **`bottom_exposed`**`= ("───", None, None)`: _indexable_  
+See parameter `top_covered`.
+
+* **`placeholder_align`**`= "center"`: _str_  
+See parameter `top_align`.
+
+* **`placeholder`**`= ("Not enough space to display this widget.", None, None)`:  _indexable_  
+Defines the appearance of the placeholder depending on wheter the widget has the focus or not.  
+Expects an iterable like `("text", "palette_item_when_focus", "palette_item_when_off_focus"])`.
+  * `"text"` can be any `str`.  
+  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
+
+* **`highlight_off_focus`**`= None`: _str_ / _None_  
+Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)
 
 ***
 
 
 ## Enumerations
-
-### KeyModifier
-
-Represents an additionally pressed key modifier.
-
-* Values: **_`NONE`_**, **_`SHIFT`_**, **_`META`_**, **_`CTRL`_**, **_`SHIFT_META`_**, **_`SHIFT_CTRL`_**, **_`META_CTRL`_** and **_`SHIFT_META_CTRL`_**.
-
-* **`prepend_to(key, separator=" ")`** adds the respective modifier before `key` and returns the result.
 
 ### IndicativeListBox.Position
 
