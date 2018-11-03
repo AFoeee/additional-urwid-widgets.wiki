@@ -39,7 +39,7 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`
 * **`top_covered`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
-  * `"text"` embraces UTF characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
+  * `"text"` embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`top_exposed`**`= ("───", None, None)`: _indexable_  
