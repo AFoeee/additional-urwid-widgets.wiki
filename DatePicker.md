@@ -1,4 +1,4 @@
-It seems that the python library `urwid` does not include a date picker (state of 2018). Therefore I wrote a (rudimentary) one.
+It seems that the python library [`urwid`](http://urwid.org/index.html) does not include a date picker (state of 2018). Therefore I wrote a (rudimentary) one.
 
 ![Demonstration of DatePicker](https://i.imgur.com/ngppRFF.png)
 
@@ -19,42 +19,43 @@ It seems that the python library `urwid` does not include a date picker (state o
 * **`day`**: _int_  
 1 to respective end.
 
-These values represent the date which will be selected right after the initialization.
+These values represent the date which will be selected right after the initialization. If this date is invalid, a `ValueError` is thrown.
 
 ### Optional parameters
 
 * **`date_range`**`= DatePicker.Range.ALL`: _[DatePicker.Range](#datepickerrange)_  
-Limits the date pool depending on the enum value.  
-The initial date is always within this pool.
+Limits the date pool. The initial date is always within this pool.
 
 * **`month_names`**`= calendar.month_name`: _indexable_  
 Expects something `indexable` with 13 `str` elements.  
-The first element is ignored and only serves the purpose of making the index equal to the numeric representation of a month ('January' corresponds to '1', and so on).
+The first element is ignored and only serves the purpose of making the index equal to the numeric representation of a month. ('January' corresponds to '1', and so on.)
 
 * **`day_names`**`= calendar.day_abbr`: _indexable_  
 Expects something `indexable` with 7 `str` elements.
 
 * **`day_format`**`= (DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH)`: _iterable_  
-The [DatePicker.DayFormat](#datepickerdayformat) values of the `iterable` are translated into columns of the day picker. For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Mi 31`.  
+The [`DatePicker.DayFormat`](#datepickerdayformat) values of the `iterable` are translated into columns of the day picker.  
+For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Sa 9`.  
 
 * **`arrangement`**`= DatePicker.Arrangement.DAY_MONTH_YEAR`: _[DatePicker.Arrangement](#datepickerarrangement)_  
 Defines how the individual pickers are arranged.
 
 * **`key_modifier`**`= KeyModifier.CTRL`: _[KeyModifier](../keymodifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. That way the widget can be used in a `urwid.Pile` or similar, even though the other widget uses the same keys for navigation. For example, 'up' becomes 'ctrl up', and so on.
+Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. For example, `"up"` becomes `"ctrl up"`.  
+That way the widget can be used in containers, even though those do use the same keys for navigation.
 
 * **`return_unused_navigation_keystroke`**`= False`: _bool_  
-If the minimum has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
+If the minimum value of a picker has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
 
 * **`year_jump_length`**`= 50`: _int_  
-The year picker is changed by this value when 'page up' or 'page down' is pressed.
+The year picker is changed by this value when `"page up"` / `"page down"` (+ modifier) is pressed.
 
 * **`min_width_each_picker`**`= 9`: _int_  
 Minimum width for each picker.
 
 * **`width_year_picker`**`= ("weight", 1)`: _iterable_  
 Expects one of the following structures: `[]`, `[int_width]` or `['weight', int_weight]`.  
-See also parameter `widget_list` of [urwid.Columns](http://urwid.org/reference/widget.html#urwid.Columns), for additional information.
+See also parameter `widget_list` of [`urwid.Columns`](http://urwid.org/reference/widget.html#urwid.Columns), for additional information.
 
 * **`width_month_picker`**`= ("weight", 1)`: _iterable_  
 See parameter `width_year_picker`.
@@ -78,9 +79,10 @@ See parameter `year_align`.
 See parameter `year_align`.
 
 * **`top_covered`**`= ("▲", None, None)`: _indexable_  
-Expects an iterable like `["text", "palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the bars depending on wheter the date picker widget has the focus or not, and the corresponding end is visible.  
-  * `"text"` embraces UTF characters such as '▲' or '▼'.  
-  * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
+Defines the appearance of the bar depending on whether the corresponding picker has the focus or not.  
+Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
+  * `"text"` embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
+  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`top_exposed`**`= ("───", None, None)`: _indexable_  
 See parameter `top_covered`.
@@ -95,8 +97,9 @@ See parameter `top_covered`.
 See parameter `top_covered`.
 
 * **`highlight`**`= (None, None)`: _indexable_  
-Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_focus"]`. Defines the color scheme of the display part depending on wheter the date picker widget has the focus or not.  
-  * `"palette_item_when_focus"` and `"palette_item_when_off_focus"` can be `None` or a `str` that corresponds to a palette entry.
+Defines the color scheme of the display part depending on whether the corresponding picker has the focus or not.  
+Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_focus")`.
+  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 
 ***
@@ -106,9 +109,10 @@ Expects an iterable like `["palette_item_when_focus", "palette_item_when_off_foc
 
 ### DatePicker.Arrangement
 
-The possible arrangements of the picker.
+The possible arrangements of the pickers.  
+`YEAR` represents the year picker and so on.
 
-#### Values: 
+###### Values: 
 
 * **_`DAY_MONTH_YEAR`_**
 * **_`MONTH_DAY_YEAR`_**
@@ -118,7 +122,7 @@ The possible arrangements of the picker.
 
 Values that are translated into columns of the day picker.
 
-#### Values:
+###### Values:
 
 * **_`DAY_OF_MONTH`_**
 * **_`DAY_OF_MONTH_TWO_DIGIT`_**
@@ -128,7 +132,7 @@ Values that are translated into columns of the day picker.
 
 The selectable limits of the date pool.
 
-#### Values:
+###### Values:
 
 * **_`ALL`_**
 * **_`ONLY_PAST`_**
