@@ -1,8 +1,8 @@
-A [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden items.  
+A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden items.  
 
 ![Demonstration of IndicativeListBox](https://i.imgur.com/rUH5HlD.png)
 
-In addition, the behavior has been changed so that the widget is more useful in combination with (vertical) containers such as [`urwid.Pile`](http://urwid.org/reference/widget.html#urwid.Pile).
+In addition, the behavior has been changed so that the widget is more useful in combination with (vertical) containers such as [`urwid.Pile`](http://urwid.org/reference/widget.html#pile).
 
 
 ***
@@ -12,12 +12,12 @@ In addition, the behavior has been changed so that the widget is more useful in 
 
 ### Mandatory parameters
 
-* **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
-Does contain the list items and is simply passed to the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox).
+* **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
+Does contain the list items and is simply passed to the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
 
 ### Optional parameters
 
-* **`selected_position`**`= 0`: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
+* **`position`**`= 0`: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
 Specifies the initial position. If the specified position is out of range, the next valid position is selected.
 
 * **`on_selection_change`**`= None`: _callable_ / _None_  
@@ -26,24 +26,25 @@ A hook which is triggered when the selection changes.
 * **`initialization_is_selection_change`**`= False`: _bool_  
 If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
 
-* **`key_modifier`**`= KeyModifier.NONE`: _[KeyModifier](../KeyModifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. For example, `"up"` becomes `"ctrl up"`.  
-That way the widget can be used in containers, even though those do use the same keys for navigation.
+* **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](../MODIFIER_KEY)_  
+Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
+That way the widget can be used in containers, even though those do use the same commands for navigation.
 
-* **`return_unused_navigation_keystroke`**`= True`: _bool_  
-If the list item at the top is selected and you navigate further upwards, the keystroke is normally not swallowed by the list box, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
+* **`return_unused_navigation_input`**`= True`: _bool_  
+If the list item at the top is selected and you navigate further upwards, the input is normally not swallowed by the list box, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
-* **`top_align`**`= "center"`: _str_  
+* **`topBar_align`**`= "center"`: _str_  
 Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
-* **`top_covered`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar depending on whether the widget has the focus or not.  
+* **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
+Defines the appearance of the bar at the top when the first item is not visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
-  * `"text"` embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
+  * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format), therefore `"{}"` is replaced by the number of hidden elements above the visible section.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`top_exposed`**`= ("───", None, None)`: _indexable_  
 See parameter `top_covered`.
+embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
 
 * **`bottom_align`**`= "center"`: _str_  
 See parameter `top_align`.
