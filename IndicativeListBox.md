@@ -1,6 +1,6 @@
 A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden items.  
 
-![Demonstration of IndicativeListBox](https://i.imgur.com/rUH5HlD.png)
+![Demonstration of IndicativeListBox](https://camo.githubusercontent.com/777091efe54678ec43b5f08aa5e35f83f7ad0ba0/68747470733a2f2f692e696d6775722e636f6d2f323156316b6e682e706e67)
 
 In addition, the behavior has been changed so that the widget is more useful in combination with (vertical) containers such as [`urwid.Pile`](http://urwid.org/reference/widget.html#pile).
 
@@ -37,36 +37,33 @@ If the list item at the top is selected and you navigate further upwards, the in
 Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar at the top when the first item is not visible. There are two color schemes, depending on whether the widget has the focus or not.  
+Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
-  * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format), therefore `"{}"` is replaced by the number of hidden elements above the visible section.
+  * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the number of hidden elements above the visible section.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`top_exposed`**`= ("───", None, None)`: _indexable_  
-See parameter `top_covered`.
-embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
-
-* **`bottom_align`**`= "center"`: _str_  
-See parameter `top_align`.
-
-* **`bottom_covered`**`= ("▼", None, None)`: _indexable_  
-See parameter `top_covered`.
-
-* **`bottom_exposed`**`= ("───", None, None)`: _indexable_  
-See parameter `top_covered`.
-
-* **`placeholder_align`**`= "center"`: _str_  
-See parameter `top_align`.
-
-* **`placeholder`**`= ("Not enough space to display this widget.", None, None)`:  _indexable_  
-Defines the appearance of the placeholder depending on whether the widget has the focus or not.  
+* **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+Defines the appearance of the bar at the top when the first item **is** visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
-  * `"text"` can be any `str`.  
+  * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`highlight_off_focus`**`= None`: _str_ / _None_  
+* **`bottomBar_align`**`= "center"`: _str_  
+See parameter `topBar_align`.
+
+* **`bottomBar_endCovered_prop`**`= ("▼", None, None)`: _indexable_  
+See parameter `topBar_endCovered_prop` (applied to the bottom).
+
+* **`bottomBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+See parameter `topBar_endExposed_prop` (applied to the bottom).
+
+* **`highlight_offFocus`**`= None`: _str_ / _None_  
 Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)  
 Can be `None` or a `str` that corresponds to a palette entry.  
+
+* **`placeholder`**`= urwid.Filler(urwid.Text("Not enough space to display this widget.", align="center"))`:  _some_flow_widget_  
+If there is not enough space available to display the widget, this placeholder will be shown instead.  
+The minimum requirements are three rows (one for each bar and at least one to display the list items).
 
 
 ***
@@ -74,7 +71,7 @@ Can be `None` or a `str` that corresponds to a palette entry.
 
 ## Enumerations
 
-### IndicativeListBox.Position
+### IndicativeListBox.POSITION
 
 These values can be passed instead of a int to methods which select list items.  
 
@@ -87,18 +84,17 @@ These values can be passed instead of a int to methods which select list items.
 
 ***
 
-
 ## Methods
 
-* **`get_body()`** -> _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_  
-Returns the body of the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox).
+* **`get_body()`** -> _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
+Returns the body of the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
 
-* **`body_length()`** -> _int_  
+* **`body_len()`** -> _int_  
 Convenience method, that returns the number of elements in the body.  
 If the body is empty, it returns `0`.
 
 * **`rearmost_position()`** -> _int_  
-Convenience method, that returns the the last valid index.  
+Convenience method, that returns the last valid index.  
 If the body is empty, it returns `-1`.
 
 * **`body_is_empty()`** -> _bool_  
@@ -108,17 +104,17 @@ Convenience method, that returns `True` if the body contains no elements.
 Convenience method, that returns `True` if the passed position is a valid index.
   * **`position`**: _int_
 
-* **`get_item(position)`** -> _some_urwid_widget_ / _None_  
+* **`get_item(position)`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
 Returns the list item at the specified position or `None` if there is no such item.
   * **`position`**: _int_
 
-* **`get_first_item()`** -> _some_urwid_widget_ / _None_  
+* **`get_first_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
 Convenience method, that returns the first list item or `None` if the body is empty.
 
-* **`get_last_item()`** -> _some_urwid_widget_ / _None_  
+* **`get_last_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
 Convenience method, that returns the last list item or `None` if the body is empty.
 
-* **`get_selected_item()`** -> _some_urwid_widget_ / _None_  
+* **`get_selected_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
 Returns the selected list item or `None` if the body is empty.
 
 * **`get_selected_position()`** -> _int_ / _None_  
@@ -134,13 +130,13 @@ Convenience method, that returns `True` if the last list item is selected.
 Swaps the old body with a new one.  
 An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.  
 It's also possible to specify an alternative position. If this position is out of range, the nearest valid position is selected.  
-If `initialization_is_selection_change` was set in the constructor, this method triggers the hook `on_selection_change`.
-  * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#urwid.ListWalker)_
-  * **`alternative_position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_ / _None_  
+If `initialization_is_selection_change` was set in the constructor, this method triggers the `on_selection_change` hook.
+  * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_
+  * **`alternative_position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_ / _None_  
 
 * **`select_item(position)`** -> _None_  
 Select the specified position. If the position is out of range, the nearest valid postion is selected.
-  * **`position`**: _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_
+  * **`position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_
 
 * **`select_first_item()`** -> _None_  
 Convenience method, that selects the first list item.
@@ -148,9 +144,9 @@ Convenience method, that selects the first list item.
 * **`select_last_item()`** -> _None_  
 Convenience method, that selects the last list item.
 
-## Internal methods
+### Internal methods
 
-* **`render(size, focus=False)`** -> _[urwid.Canvas](http://urwid.org/reference/canvas.html#urwid.Canvas)_  
+* **`render(size, focus=False)`** -> _[urwid.Canvas](http://urwid.org/reference/canvas.html#canvas)_  
 Has been overridden to perform the appearance update and add the bars.
   * **`size`**: _iterable_
   * **`focus`**: _bool_
@@ -160,17 +156,94 @@ Has been overridden to interpret additional keys and, if necessary, swallow unus
   * **`size`**: _iterable_
   * **`key`**: _str_
 
-* **`_pass_to_original_widget(size, key)`** -> _str_ / _None_  
-Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/widget.html#urwid.ListBox) and, if necessary, swallows the result.
+* **`mouse_event(size, event, button, col, row, focus)`** -> _bool_  
+Has been overridden to use the modified size. In addition, logic for the navigation via mouse was implemented.
+  * **`size`**: _iterable_
+  * **`event`**: _str_
+  * **`button`**: _int_
+  * **`col`**: _int_
+  * **`row`**: _int_
+  * **`focus`**: _bool_
+
+* **`_pass_key_to_original_widget(size, key)`** -> _str_ / _None_  
+Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) and, if necessary, swallows the result.
   * **`size`**: _iterable_
   * **`key`**: _str_
 
-* **`_get_nearest_valid_position(position)`** -> _int_ / _[IndicativeListBox.Position](#indicativelistboxposition)_  
+* **`_get_nearest_valid_position(position)`** -> _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
 If the position is in range, it will be returned. If it is out of range, the nearest valid position will be returned.
   * **`position`**: _int_
 
 * **`_reset_highlighting()`** -> None  
 Resets the highlighted list item to its original value and causes the highlighting to be set again the next time `render()` is called.
+
+## Variables
+
+* **`on_selection_change`**`= None`: _callable_ / _None_  
+See constructor parameter `on_selection_change`.
+
+### Internal variables
+
+* **`_initialization_is_selection_change`**`= False`: _bool_  
+See constructor parameter `initialization_is_selection_change`.
+
+* **`_modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](../MODIFIER_KEY)_  
+See constructor parameter `modifier_key`.
+
+* **`_return_unused_navigation_input`**`= True`: _bool_  
+See constructor parameter `return_unused_navigation_input`.
+
+* **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
+
+* **`_bottom_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+See variable `_top_bar`.
+
+* **`_topBar_endCovered_markup`**: _str_  
+The markup of the bar at the top when the first list item is **not** visible.
+
+* **`_topBar_endCovered_focus`**: _dict_  
+During the initialization of [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap), the value can be passed as non-dict. After initializing, its value can be manipulated by passing a `dict`.  
+This is used to change the appearance of the bar at the top when the widget does **have** the focus.
+
+* **`_topBar_endCovered_offFocus`**: _dict_  
+This is used to change the appearance of the bar at the top when the widget does **not** have the focus.
+
+* **`_topBar_endExposed_markup`**: _str_  
+See variable `_topBar_endCovered_markup`.
+
+* **`_topBar_endExposed_focus`**: _dict_  
+See variable `_topBar_endCovered_focus`.
+
+* **`_topBar_endExposed_offFocus`**: _dict_  
+See variable `_topBar_endCovered_offFocus`.
+
+* **`_bottomBar_endCovered_markup`**: _str_  
+See variable `_topBar_endCovered_markup`.
+
+* **`_bottomBar_endCovered_focus`**: _dict_  
+See variable `_topBar_endCovered_focus`.
+
+* **`_bottomBar_endCovered_offFocus`**: _dict_  
+See variable `_topBar_endCovered_offFocus`.
+
+* **`_bottomBar_endExposed_markup`**: _str_  
+See variable `_topBar_endCovered_markup`.
+
+* **`_bottomBar_endExposed_focus`**: _dict_  
+See variable `_topBar_endCovered_focus`.
+
+* **`_bottomBar_endExposed_offFocus`**: _dict_  
+See variable `_topBar_endCovered_offFocus`.
+
+* **`_highlight_offFocus`**: _dict_  
+See variable `_topBar_endCovered_focus`.
+
+* **`_last_focus_state`**: _bool_ / _None_  
+Stores the last focus state to prevent that changing the terminal size delets the original appearance of a list item when off focus highlighted.
+
+* **`_original_item_attr_map`**: _dict_ / _None_  
+Stores the original appearance of the off focus highlighted list item.
 
 
 ***
@@ -180,11 +253,11 @@ Resets the highlighted list item to its original value and causes the highlighti
 
 * **`"up"`** (**↑**) or **`"down"`** (**↓**) to move one line.
 
-* **`"page up"`** or **`"page down"`** to move one list box length.
+* **`"page up/down"`** or **`"mouse wheel up/down"`** to move one list box length.
 
 * **`"home"`** or **`"end"`** to jump to the corresponding end.
 
-* The behavior can be changed by passing a [`KeyModifier`](../KeyModifier) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `key_modifier` of the constructor.
+* The behavior can be changed by passing a [`MODIFIER_KEY`](../MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `key_modifier` of the constructor.
 
 
 ***
