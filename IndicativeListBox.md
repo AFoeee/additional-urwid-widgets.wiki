@@ -171,9 +171,9 @@ Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/w
   * **`size`**: _iterable_
   * **`key`**: _str_
 
-* **`_get_nearest_valid_position(position)`** -> _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
+* **`_get_nearest_valid_position(position)`** -> _int_  
 If the position is in range, it will be returned. If it is out of range, the nearest valid position will be returned.
-  * **`position`**: _int_
+  * **`position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_
 
 * **`_reset_highlighting()`** -> None  
 Resets the highlighted list item to its original value and causes the highlighting to be set again the next time `render()` is called.
@@ -188,7 +188,7 @@ See constructor parameter `on_selection_change`.
 * **`_initialization_is_selection_change`**`= False`: _bool_  
 See constructor parameter `initialization_is_selection_change`.
 
-* **`_modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](../MODIFIER_KEY)_  
+* **`_modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 See constructor parameter `modifier_key`.
 
 * **`_return_unused_navigation_input`**`= True`: _bool_  
@@ -238,10 +238,11 @@ See variable `_topBar_endCovered_focus`.
 See variable `_topBar_endCovered_offFocus`.
 
 * **`_highlight_offFocus`**: _dict_  
-See variable `_topBar_endCovered_focus`.
+See variable `_topBar_endCovered_offFocus`.
 
 * **`_last_focus_state`**: _bool_ / _None_  
-Stores the last focus state to prevent that changing the terminal size delets the original appearance of a list item when off focus highlighted.
+Stores the last focus state to prevent that changing the terminal size delets the original appearance of a list item when off focus highlighted.  
+`None` represents the initialization value and indicates that an evaluation should be performed during rendering.
 
 * **`_original_item_attr_map`**: _dict_ / _None_  
 Stores the original appearance of the off focus highlighted list item.
@@ -252,13 +253,14 @@ Stores the original appearance of the off focus highlighted list item.
 
 # Navigation
 
-* **`"up"`** (**↑**) or **`"down"`** (**↓**) to move one line.
+* **`up`** (**↑**) or **`down`** (**↓**) to move one row.  
+Visible rows can also be **`left clicked`** to select them.
 
-* **`"page up/down"`** or **`"mouse wheel up/down"`** to move one list box length.
+* **`page up/down`** or **`mouse wheel up/down`** to move one list box length.
 
-* **`"home"`** or **`"end"`** to jump to the corresponding end.
+* **`home`** or **`end`** to jump to the corresponding end.
 
-* The behavior can be changed by passing a [`MODIFIER_KEY`](../MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `key_modifier` of the constructor.
+* The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `modifier_key` of the constructor.
 
 
 ***
