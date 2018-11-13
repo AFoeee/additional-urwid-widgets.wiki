@@ -26,7 +26,7 @@ A hook which is triggered when the selection changes.
 * **`initialization_is_selection_change`**`= False`: _bool_  
 If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
 
-* **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](../MODIFIER_KEY)_  
+* **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
