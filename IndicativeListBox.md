@@ -38,15 +38,15 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
   * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the number of hidden elements above the visible section.
-  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
+  * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item **is** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
   * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
-  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
+  * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`bottomBar_align`**`= "center"`: _str_  
 See parameter `topBar_align`.
