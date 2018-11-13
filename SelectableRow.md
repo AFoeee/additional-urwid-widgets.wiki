@@ -2,7 +2,7 @@ An [`urwid`](http://urwid.org/index.html) widget, which wraps [`urwid.Columns`](
 
 ![Demonstration of SelectableRow](https://i.imgur.com/DxwUXHL.png)
 
-This class has been slightly modified, but essentially corresponds to [this class posted on stackoverflow.com](  
+This class has been slightly modified, but essentially corresponds to [this class posted on stackoverflow](  
 https://stackoverflow.com/questions/52106244/how-do-you-combine-multiple-tui-forms-to-write-more-complex-applications#answer-52174629).  
 
 
