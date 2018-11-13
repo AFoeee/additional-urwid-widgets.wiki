@@ -74,7 +74,7 @@ The minimum requirements are three rows (one for each bar and at least one to di
 
 ### IndicativeListBox.POSITION
 
-These values can be passed instead of a int to methods which select list items.  
+These values can be passed instead of an int to methods which select list items.  
 
 ###### Values:
 
