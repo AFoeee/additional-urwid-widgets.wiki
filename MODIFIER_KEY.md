@@ -6,7 +6,7 @@ Not every combination of modifier and key is useful.
 ***
 
 
-## Values:
+## Enum values:
 
 * **_`NONE`_** represents **no modifier**  
 * **_`SHIFT`_** represents **shift**  
