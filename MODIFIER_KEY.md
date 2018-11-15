@@ -5,6 +5,17 @@ Not every combination of modifier and key is useful.
 
 ***
 
+### Contents
+
+1. (Implementation)[#Implementation]
+   1. (Enum values)[#EnumValues]
+
+
+
+***
+
+
+# Implementation
 
 ## Enum values:
 
