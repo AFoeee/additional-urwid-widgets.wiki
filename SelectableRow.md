@@ -18,8 +18,8 @@ The following examples focus on the creation of `SelectableRow`. They are actual
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
-    from additional_urwid_widgets import SelectableRow
-    import urwid
+    from additional_urwid_widgets import SelectableRow        # installed via pip
+    import urwid                                              # installed via pip
 
     selectable_row = # insert example here
 
