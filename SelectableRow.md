@@ -1,4 +1,4 @@
-An [`urwid`](http://urwid.org/index.html) widget, which wraps [`urwid.Columns`](http://urwid.org/reference/widget.html#columns) to make it selectable.
+Wraps [`urwid.Columns`](http://urwid.org/reference/widget.html#columns) to make it selectable.
 
 ![Demonstration of SelectableRow](https://i.imgur.com/DxwUXHL.png)
 
@@ -8,6 +8,38 @@ https://stackoverflow.com/questions/52106244/how-do-you-combine-multiple-tui-for
 
 ***
 
+
+# Examples
+
+## Template
+
+The following examples focus on the creation of `SelectableRow`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
+
+    #! /usr/bin/env python3
+    # -*- coding: utf-8 -*-
+
+    from additional_urwid_widgets import SelectableRow
+    import urwid
+
+    selectable_row = # insert example here
+
+    loop = urwid.MainLoop(urwid.Filler(selectable_row, "top"))
+    loop.run()
+
+To quit the test program, use `ctrl + c`.
+
+## Minimal
+    SelectableRow(["col1", "col2", "col3", "col4"])
+
+## Other alignment
+    SelectableRow(["col1", "col2", "col3", "col4"], 
+                  align="center")
+
+
+***
+
+
+# Implementation
 
 ## Constructor
 
@@ -33,16 +65,3 @@ A hook which defines the behavior that is executed when `enter` is pressed.
 * **`set_contents(contents)`** -> _None_  
 Replaces the current content with a new one. See constructor parameter `contents`.
   * **`contents`**: _list_like_object_
-
-
-***
-
-
-# Examples
-
-## Minimal
-    SelectableRow(["col1", "col2", "col3", "col4"])
-
-## Other alignment
-    SelectableRow(["col1", "col2", "col3", "col4"], 
-                  align="center")
