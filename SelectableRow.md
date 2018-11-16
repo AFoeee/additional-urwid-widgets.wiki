@@ -58,7 +58,7 @@ Replaces the current content with a new one. See constructor parameter `contents
 * **`contents`**: _list_like_object_  
 Holds the displayed values.
 
-* **`on_select`**: _callable_  
+* **`on_select`**: _callable_ / _None_  
 See constructor parameter `on_select`.
 
 ### Internal Variables
