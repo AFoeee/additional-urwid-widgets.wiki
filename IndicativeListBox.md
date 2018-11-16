@@ -7,6 +7,31 @@ In addition, the behavior has been changed so that the widget is more useful in 
 
 ***
 
+### Contents
+
+1. [Implementation](#implementation)
+   1. [Constructor](#constructor)
+      1. [Mandatory parameters](#mandatory-parameters)
+      2. [Optional parameters](#optional-parameters)
+   2. [Enumerations](#enumerations)
+      1. [IndicativeListBox.POSITION](#indicativelistboxposition)
+   3. [Methods](#methods)
+      1. [Internal methods](#internal-methods)
+   4. [Variables](#variables)
+      1. [Internal variables](#internal-variables)
+2. [Controls](#controls)
+3. [Examples](#examples)
+   1. [Template](#template)
+   2. [Minimal](#minimal)
+   3. [Other alignment](#other-alignment)
+   4. [Update entry on selection](#update-entry-on-selection)
+4. Design Decisions
+
+
+
+***
+
+# Implementation
 
 ## Constructor
 
@@ -76,7 +101,7 @@ The minimum requirements are three rows (one for each bar and at least one to di
 
 These values can be passed instead of an int to methods which select list items.  
 
-###### Values:
+###### Enum values:
 
 * **_`LAST`_**  represents the last valid index.
 * **_`MIDDLE`_** represents an index in the middle of the body.
@@ -251,7 +276,7 @@ Stores the original appearance of the off focus highlighted list item.
 ***
 
 
-# Navigation
+# Controls
 
 * **`up`** (**↑**) or **`down`** (**↓**) to move one row.  
 Visible rows can also be **`left clicked`** to select them.
