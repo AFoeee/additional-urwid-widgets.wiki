@@ -16,9 +16,9 @@ Not every combination of modifier and key is useful.
 ***
 
 
-## Implementation
+# Implementation
 
-### Enum values:
+## Enum values:
 
 * **_`NONE`_** represents **no modifier**  
 * **_`SHIFT`_** represents **shift**  
@@ -30,7 +30,7 @@ Not every combination of modifier and key is useful.
 * **_`SHIFT_ALT_CTRL`_** represents **shift + alt + control**  
 
 
-### Methods
+## Methods
 * **`append_to(text, separator=" ")`** -> _str_  
 Adds the respective modifier behind the `text` and returns the result.
   * **`text`**: _str_  
