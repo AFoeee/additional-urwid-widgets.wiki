@@ -293,7 +293,7 @@ Visible rows can also be **`left clicked`** to select them.
 
 
 # Examples
-The modules [examples](https://github.com/AFoeee/additional_urwid_widgets/tree/master/examples) and [stand_alone_examples](https://github.com/AFoeee/additional_urwid_widgets/tree/master/stand_alone_examples) include an example application.  
+The modules [`examples`](https://github.com/AFoeee/additional_urwid_widgets/tree/master/examples) and [`stand_alone_examples`](https://github.com/AFoeee/additional_urwid_widgets/tree/master/stand_alone_examples) include an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
 ## Template
@@ -444,6 +444,6 @@ If fewer lines are available, a placeholder is displayed instead.
 
 * When the placeholder is displayed, all keystrokes are returned so that they can be interpreted by other widgets.
 
-* The change of the appearance takes place in the `render ()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
+* The change of the appearance takes place in the `render()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
 
 * The procedure for determining which ends of the list are currently visible is a modification of `urwid.ListBox.ends_visible()`. The only real difference is that in addition the number of elements above/below the displayed section is calculated.
