@@ -7,6 +7,7 @@ In addition, the behavior has been changed so that the widget is more useful in 
 
 ***
 
+
 ### Contents
 
 1. [Implementation](#implementation)
@@ -23,10 +24,10 @@ In addition, the behavior has been changed so that the widget is more useful in 
 3. [Examples](#examples)
    1. [Template](#template)
    2. [Minimal](#minimal)
-   3. [Other alignment](#other-alignment)
-   4. [Update entry on selection](#update-entry-on-selection)
+   3. [Styled](#styled)
+   4. [Bars show hidden elements above/below](#bars-show-hidden-elements-abovebelow)
+   5. [Styled version in context with other widgets](#styled-version-in-context-with-other-widgets)
 4. Design Decisions
-
 
 
 ***
