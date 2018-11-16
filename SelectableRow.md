@@ -9,31 +9,20 @@ https://stackoverflow.com/questions/52106244/how-do-you-combine-multiple-tui-for
 ***
 
 
-# Examples
+### Contents
 
-## Template
-
-The following examples focus on the creation of `SelectableRow`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
-
-    #! /usr/bin/env python3
-    # -*- coding: utf-8 -*-
-
-    from additional_urwid_widgets import SelectableRow        # installed via pip
-    import urwid                                              # installed via pip
-
-    selectable_row = # insert example here
-
-    loop = urwid.MainLoop(urwid.Filler(selectable_row, "top"))
-    loop.run()
-
-To quit the test program, use `ctrl + c`.
-
-## Minimal
-    SelectableRow(["col1", "col2", "col3", "col4"])
-
-## Other alignment
-    SelectableRow(["col1", "col2", "col3", "col4"], 
-                  align="center")
+1. [Implementation](#implementation)
+   1. [Constructor](#constructor)
+      1. [Mandatory parameters](#mandatory-parameters)
+      2. [Optional parameters](#optional-parameters)
+   2. [Methods](#methods)
+   3. [Variables](#variables)
+      1. [Internal variables](#internal-variables)
+2. [Examples](#examples)
+   1. [Template](#template)
+   2. [Minimal](#minimal)
+   3. [Other alignment](#other-alignment)
+   4. [Update entry on selection](#update-entry-on-selection)
 
 
 ***
@@ -51,13 +40,10 @@ The elements are translated into [`urwid.Text`](http://urwid.org/reference/widge
 ### Optional parameters
 
 * **`align`**`= "left"`: _str_  
-Text alignment mode – typically `"left"`, `"center"` or `"right"`
+Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`on_select`**`= None`: _callable_ / _None_  
 A hook which defines the behavior that is executed when `enter` is pressed.
-
-
-***
 
 
 ## Methods
@@ -65,3 +51,56 @@ A hook which defines the behavior that is executed when `enter` is pressed.
 * **`set_contents(contents)`** -> _None_  
 Replaces the current content with a new one. See constructor parameter `contents`.
   * **`contents`**: _list_like_object_
+
+
+## Variables
+
+* **`contents`**: _list_like_object_  
+Holds the displayed values.
+
+* **`on_select`**: _callable_  
+See constructor parameter `on_select`.
+
+### Internal Variables
+
+* **`_columns`**: [_urwid.Columns_](http://urwid.org/reference/widget.html#columns)  
+The original widget that is wrapped. This is used for updating the content.
+
+
+***
+
+
+# Examples
+
+## Template
+
+The following examples focus on the creation of `SelectableRow`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
+
+    #! /usr/bin/env python3
+    # -*- coding: utf-8 -*-
+
+    from additional_urwid_widgets import SelectableRow        # installed via pip
+    import urwid                                              # installed via pip
+
+    # insert example here
+
+    loop = urwid.MainLoop(urwid.Filler(selectable_row, "top"))
+    loop.run()
+
+To quit the test program, use `ctrl + c`.
+
+## Minimal
+    selectable_row = SelectableRow(["col1", "col2", "col3", "col4"])
+
+## Other alignment
+    selectable_row = SelectableRow(["col1", "col2", "col3", "col4"], 
+                                   align="center")
+
+## Update entry on selection
+    def update(row):
+        old_contents = row.contents
+        new_contents = ["new_{}".format(c) for c in old_contents]
+        row.set_contents(new_contents)
+
+    selectable_row = SelectableRow(["col1", "col2", "col3", "col4"],
+                                   on_select=update)
