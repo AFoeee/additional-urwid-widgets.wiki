@@ -24,8 +24,8 @@ In addition, the behavior has been changed so that the widget is more useful in 
 3. [Examples](#examples)
    1. [Template](#template)
    2. [Minimal](#minimal)
-   3. [Styled](#styled)
-   4. [Bars show hidden elements above/below](#bars-show-hidden-elements-abovebelow)
+   3. [Display hidden items above/below](#display-hidden-items-abovebelow)
+   4. [Styled](#styled)
    5. [Styled version in context with other widgets](#styled-version-in-context-with-other-widgets)
 4. [Design Decisions](#design-decisions)
 
@@ -60,7 +60,7 @@ That way the widget can be used in containers, even though those do use the same
 If the list item at the top is selected and you navigate further upwards, the input is normally not swallowed by the list box, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
 * **`topBar_align`**`= "center"`: _str_  
-Text alignment mode – typically `"left"`, `"center"` or `"right"`
+Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
@@ -211,13 +211,13 @@ See constructor parameter `on_selection_change`.
 
 ### Internal variables
 
-* **`_initialization_is_selection_change`**`= False`: _bool_  
+* **`_initialization_is_selection_change`**: _bool_  
 See constructor parameter `initialization_is_selection_change`.
 
-* **`_modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+* **`_modifier_key`**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 See constructor parameter `modifier_key`.
 
-* **`_return_unused_navigation_input`**`= True`: _bool_  
+* **`_return_unused_navigation_input`**: _bool_  
 See constructor parameter `return_unused_navigation_input`.
 
 * **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
@@ -267,7 +267,7 @@ See variable `_topBar_endCovered_offFocus`.
 See variable `_topBar_endCovered_offFocus`.
 
 * **`_last_focus_state`**: _bool_ / _None_  
-Stores the last focus state to prevent that changing the terminal size delets the original appearance of a list item when off focus highlighted.  
+Stores the last focus state to prevent that changing the terminal size deletes the original appearance of a list item when off focus highlighted.  
 `None` represents the initialization value and indicates that an evaluation should be performed during rendering.
 
 * **`_original_item_attr_map`**: _dict_ / _None_  
@@ -286,45 +286,54 @@ Visible rows can also be **`left clicked`** to select them.
 
 * **`home`** or **`end`** to jump to the corresponding end.
 
-* The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See parameter `modifier_key` of the constructor.
+* The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See constructor parameter `modifier_key`.
 
 
 ***
 
 
 # Examples
-The stand alone example can also be executed and already includes an example application.  
+The modules [examples](https://github.com/AFoeee/additional_urwid_widgets/tree/master/examples) and [stand_alone_examples](https://github.com/AFoeee/additional_urwid_widgets/tree/master/stand_alone_examples) include an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
-## Minimal
+## Template
+
+The following examples focus on the creation of `IndicativeListBox`. They are actually executed in the context of the code below and can be inserted at `# insert example here` to make them executable.
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
-    from urwid_indicativelistbox import *
-    import urwid
+    from additional_urwid_widgets import IndicativeListBox    # installed via pip
+    import urwid                                              # installed via pip
 
-    ENTRIES = [urwid.Button(c) for c in "abcdefghijklmnopqrstuvwxyz"]
+    # Color schemes that specify the appearance off focus and on focus.
+    PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
+               ("ilb_barActive_focus",       "dark cyan",        "light gray"),
+               ("ilb_barActive_off_focus",   "light gray",       "dark gray"),
+               ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
+               ("ilb_barInactive_off_focus", "black",            "dark gray"),
+               ("ilb_placeholder_focus",     "white,bold",       "dark red"),
+               ("ilb_placeholder_off_focus", "white",            "dark red"),
+               ("placeholder_style",         "white,bold",       "dark red")]
 
-    PALETTE = [("reveal_focus", "black", "light cyan", "standout")]
+    # The list box is filled with buttons.
+    body = [urwid.Button(letter) for letter in "abcdefghijklmnopqrstuvwxyz"]
 
-    class TestApp(object):
-        def __init__(self):
-            # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
-            body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
+    # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
+    # Instead of an simple list-like object you can/should create a 'urwid.ListWalker'.
+    attr_body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in body]
 
-            listbox = IndicativeListBox(body)
-            
-            self.loop = urwid.MainLoop(listbox,
-                                       PALETTE)
+    # insert example here
 
-        def start(self):
-            self.loop.run()
+    loop = urwid.MainLoop(ilb,
+                          PALETTE)
+    loop.run()
 
+To quit the test program, use `ctrl + c`.
 
-    # run TestApp
-    TestApp().start()
+## Minimal
+
+    ilb = IndicativeListBox(attr_body)
 
 ![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
 
@@ -332,50 +341,24 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 
 ![Demonstration of placeholder for 'Minimal'](https://i.imgur.com/Bbwh4z7.png)
 
-To quit the test program, use **ctrl + c**.
+## Display hidden items above/below
 
+    ilb = IndicativeListBox(attr_body,
+                            topBar_endCovered_prop=("{} above ...", None, None),
+                            bottomBar_endCovered_prop=("{} below ...", None, None))
+
+![Demonstraion of example 'Display hidden items above/below'](https://i.imgur.com/1zEtKn9.png)
 
 ## Styled
+    placeholder = urwid.Filler(urwid.Text("something went wrong!", "center"))
+    attr_placeholder = urwid.AttrMap(placeholder, "placeholder_style")
 
-    #! /usr/bin/env python3
-    # -*- coding: utf-8 -*-
-
-    from urwid_indicativelistbox import *
-    import urwid
-
-    ENTRIES = [urwid.Button(c) for c in "abcdefghijklmnopqrstuvwxyz"]
-
-    PALETTE = [("reveal_focus",             "black",             "light cyan",   "standout"),
-               ("ilb_barActive_focus",       "dark cyan",        "light gray"),
-               ("ilb_barActive_off_focus",   "light gray",       "dark gray"),
-               ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_off_focus", "black",            "dark gray"),
-               ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_off_focus", "white",            "dark red"),
-               ("ilb_highlight_off_focus",   "black",            "dark cyan")]
-
-    class TestApp(object):
-        def __init__(self):
-            # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
-            body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
-
-            listbox = IndicativeListBox(body,
-                                        top_covered=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
-                                        top_exposed=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
-                                        bottom_covered=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
-                                        bottom_exposed=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
-                                        placeholder=("Something went wrong!", "ilb_placeholder_focus", "ilb_placeholder_off_focus"))
-            
-            self.loop = urwid.MainLoop(listbox,
-                                       PALETTE)
-
-        def start(self):
-            self.loop.run()
-
-
-    # run TestApp
-    TestApp().start()
+    ilb = IndicativeListBox(attr_body,
+                            topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
+                            topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
+                            bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
+                            bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
+                            placeholder=attr_placeholder)
 
 ![Demonstration of example 'Styled'](https://i.imgur.com/EOE4uNT.png)
 
@@ -383,59 +366,51 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 
 ![Demonstraion of placeholder for 'Styled'](https://i.imgur.com/JZPCO3x.png)
 
-To quit the test program, use **ctrl + c**.
-
 
 ## Styled version in context with other widgets
 
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
-    from urwid_indicativelistbox import *
-    import urwid
+    from additional_urwid_widgets import IndicativeListBox, MODIFIER_KEY    # installed via pip
+    import urwid                                                            # installed via pip
 
-    ENTRIES = [urwid.Button(c) for c in "abcdefghijklmnopqrstuvwxyz"]
-
-    PALETTE = [("reveal_focus",             "black",             "light cyan",   "standout"),
+    # Color schemes that specify the appearance off focus and on focus.
+    PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
                ("ilb_barActive_off_focus",   "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
                ("ilb_barInactive_off_focus", "black",            "dark gray"),
                ("ilb_placeholder_focus",     "white,bold",       "dark red"),
                ("ilb_placeholder_off_focus", "white",            "dark red"),
-               ("ilb_highlight_off_focus",   "black",            "dark cyan")]
+               ("ilb_highlight_offFocus",   "black",            "dark cyan")]
 
-    class TestApp(object):
-        def __init__(self):
-            # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
-            # Instead of a list-like object you can/should create a 'urwid.ListWalker'.
-            body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in ENTRIES]
+    # The list box is filled with buttons.
+    body = [urwid.Button(letter) for letter in "abcdefghijklmnopqrstuvwxyz"]
 
-            listbox = IndicativeListBox(body,
-                                        key_modifier=KeyModifier.CTRL,
-                                        return_unused_navigation_keystroke=False,
-                                        top_covered=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
-                                        top_exposed=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
-                                        bottom_covered=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
-                                        bottom_exposed=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
-                                        placeholder=("Something went wrong!", "ilb_placeholder_focus", "ilb_placeholder_off_focus"),
-                                        highlight_off_focus="ilb_highlight_off_focus")
+    # Wrap the list items into an 'urwid.AttrMap', so that they have an other appearance when focused.
+    # Instead of an simple list-like object you can/should create a 'urwid.ListWalker'.
+    attr_body = [urwid.AttrMap(entry, None, "reveal_focus") for entry in body]
 
-            pile = urwid.Pile([urwid.Button("a button"),
-                               urwid.BoxAdapter(listbox, 6),
-                               urwid.Button("another button")])
-            
-            main_widget = urwid.Filler(pile, "top")
+    ilb = ilb = IndicativeListBox(attr_body,
+                                  modifier_key=MODIFIER_KEY.CTRL,
+                                  return_unused_navigation_input=False,
+                                  topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
+                                  topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
+                                  bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
+                                  bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
+                                  highlight_offFocus="ilb_highlight_offFocus")
 
-            self.loop = urwid.MainLoop(main_widget,
-                                       PALETTE)
-
-        def start(self):
-            self.loop.run()
+    pile = urwid.Pile([urwid.Text("The listbox responds only if 'ctrl' is pressed."),
+                       urwid.Divider(" "),
+                       urwid.Button("a button"),
+                       urwid.BoxAdapter(ilb, 6),         # Wrap flow widget in box adapter
+                       urwid.Button("another button")])
 
 
-    # run TestApp
-    TestApp().start()
+    loop = urwid.MainLoop(urwid.Filler(pile, "top"),
+                          PALETTE)
+    loop.run()
 
 ![Demonstraion of example 'Styled in context with other widgets'](https://i.imgur.com/83lf81k.png)
 
@@ -446,14 +421,12 @@ To quit the test program, use **ctrl + c**.
 ***
 
 
-# Implementation
+# Design decisions
 
-## Design decisions
-
-* If the selection changes and a callable was passed to the constructor, a hook is executed.
+* If the selection changes and a callable was passed to the constructor, a hook is executed.  
 Optionally, the initialization and `set_body()` can also be considered as a selection change.
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`KeyModifier`](../KeyModifier) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`"up"` -> `"ctrl up"`)
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`)
 
 * `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed down without allowing the focus to move to the next widget.
 
@@ -464,11 +437,13 @@ Therefore, the off-focus highlighting is implemented by temporarily changing the
 
 * For convenience, positions that are out of range do not result in exceptions when selecting. Instead, the nearest valid position is used. (Negative values result in 0. Too large values result in the last index.)
 
-* The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets.
+* The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, that are wrapped in [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
 
-* The minimum requirement for `IndicativeListBox`are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
+* The minimum space for `IndicativeListBox` are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
 If fewer lines are available, a placeholder is displayed instead.
 
 * When the placeholder is displayed, all keystrokes are returned so that they can be interpreted by other widgets.
 
 * The change of the appearance takes place in the `render ()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
+
+* The procedure for determining which ends of the list are currently visible is a modification of `urwid.ListBox.ends_visible()`. The only real difference is that in addition the number of elements above/below the displayed section is calculated.
