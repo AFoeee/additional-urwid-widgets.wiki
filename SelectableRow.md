@@ -92,11 +92,16 @@ To quit the test program, use `ctrl + c`.
 ## Minimal
     selectable_row = SelectableRow(["col1", "col2", "col3", "col4"])
 
+![Demonstraion of example 'Minimal'](https://i.imgur.com/Ek8jomj.png)
+
 ## Other alignment
     selectable_row = SelectableRow(["col1", "col2", "col3", "col4"], 
                                    align="center")
 
+![Demonstraion of example 'Other alignment'](https://i.imgur.com/S7oV6xT.png)
+
 ## Update entry on selection
+    # Will be executed when 'enter' is pressed.
     def update(row):
         old_contents = row.contents
         new_contents = ["new_{}".format(c) for c in old_contents]
@@ -104,3 +109,5 @@ To quit the test program, use `ctrl + c`.
 
     selectable_row = SelectableRow(["col1", "col2", "col3", "col4"],
                                    on_select=update)
+
+![Demonstraion of example 'Update entry on selection'](https://i.imgur.com/dFEZS5I.png)
