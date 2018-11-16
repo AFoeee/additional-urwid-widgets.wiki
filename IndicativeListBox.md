@@ -27,7 +27,7 @@ In addition, the behavior has been changed so that the widget is more useful in 
    3. [Styled](#styled)
    4. [Bars show hidden elements above/below](#bars-show-hidden-elements-abovebelow)
    5. [Styled version in context with other widgets](#styled-version-in-context-with-other-widgets)
-4. [Design Decisions](design-decisions)
+4. [Design Decisions](#design-decisions)
 
 
 ***
