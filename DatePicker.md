@@ -468,7 +468,7 @@ To quit the test program, use `ctrl + c`.
 * Since there are different needs regarding the appearance of the day picker, an iterable can be passed to the constructor parameter `day_format`, which allows a customization of the presentation.
 
 * The constructor parameter `columns` expects an `iterable`. It gets cloned and all [`DatePicker.PICKER`](#datepickerpicker) values get replaced by their corresponding picker. The modified `iterable` is then passed to [`urwid.Columns`](http://urwid.org/reference/widget.html#columns).  
-This allows it to include other widgets into the date picker. See example [Labeled pickers](#labeled-pickers) or [Rest of 2018](#rest-of-2018).
+This allows it to inject other widgets into the date picker. See example [Labeled pickers](#labeled-pickers) or [Rest of 2018](#rest-of-2018).
 
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`.)
 
