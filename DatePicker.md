@@ -6,6 +6,32 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
 ***
 
 
+### Contents
+
+1. [Implementation](#implementation)
+   1. [Constructor](#constructor)
+      1. [Mandatory parameters](#mandatory-parameters)
+      2. [Optional parameters](#optional-parameters)
+   2. [Enumerations](#enumerations)
+      1. [DatePicker.DAY_FORMAT](#datepickerday_format)
+      2. [DatePicker.PICKER](#datepickerpicker)
+      3. [DatePicker.RANGE](#datepickerrange)
+   3. [Methods](#methods)
+      1. [Internal methods](#internal-methods)
+   4. [Variables](#variables)
+      1. [Internal variables](#internal-variables)
+2. [Controls](#controls)
+3. [Examples](#examples)
+   1. [Template](#template)
+   2. [Minimal](#minimal)
+4. [Design Decisions](#design-decisions)
+
+
+***
+
+
+# Implementation
+
 ## Constructor
 
 ### Mandatory parameters
@@ -107,36 +133,50 @@ Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_
 
 ## Enumerations
 
-### DatePicker.Arrangement
+### DatePicker.DAY_FORMAT
 
-The possible arrangements of the pickers.  
-`YEAR` represents the year picker and so on.
+These values are passed to the constructor parameter `day_format` and translate into columns of the day picker.
 
-###### Values: 
+###### Enum values:
 
-* **_`DAY_MONTH_YEAR`_**
-* **_`MONTH_DAY_YEAR`_**
-* **_`YEAR_MONTH_DAY`_**
+* **_`DAY_OF_MONTH`_**`= 1`  
+A numerical value that represents the day of the month.
 
-### DatePicker.DayFormat
+* **_`DAY_OF_MONTH_TWO_DIGIT`_**`= 2`  
+See enum value `DAY_OF_MONTH` with the difference that single-digit numbers are padded with a leading zero.
 
-Values that are translated into columns of the day picker.
+* **_`WEEKDAY`_**`= 3`  
+One of the days of the week, as defined by the constructor parameter `day_names`.
 
-###### Values:
+### DatePicker.PICKER
 
-* **_`DAY_OF_MONTH`_**
-* **_`DAY_OF_MONTH_TWO_DIGIT`_**
-* **_`WEEKDAY`_**
+These values are passed to the constructor parameter `columns` to define the arrangement of the pickers.  
 
-### DatePicker.Range
+###### Enum values: 
 
-The selectable limits of the date pool.
+* **_`YEAR`_**`= 1`  
+Is replaced with a reference to the actual year picker.
 
-###### Values:
+* **_`MONTH`_**`= 2`  
+See enum value `YEAR`.
 
-* **_`ALL`_**
-* **_`ONLY_PAST`_**
-* **_`ONLY_FUTURE`_**
+* **_`DAY`_**`= 3`  
+See enum value `YEAR`.
+
+### DatePicker.RANGE
+
+These values are passed to the constructor parameter `date_range` to limit the date pool.
+
+###### enum values:
+
+* **_`ALL`_**`= 1`  
+From `0001-01-01` to `9999-12-31`.
+
+* **_`ONLY_PAST`_**`= 2`  
+From `0001-01-01` to initial date.
+
+* **_`ONLY_FUTURE`_**`= 3`  
+From initial date to `9999-12-31`.
 
 
 ***
@@ -187,7 +227,7 @@ The parameter `previous_year` is used when called from the method `_year_has_cha
 ***
 
 
-# Navigation
+# Controls
 
 * By default, the modifier '**ctrl**' must be used in combination with the navigation keys so that the widget responds.
 
@@ -203,7 +243,7 @@ The parameter `previous_year` is used when called from the method `_year_has_cha
 
 # Examples
 
-The stand alone example can also be executed and already includes an example application.  
+The modules [`examples`](https://github.com/AFoeee/additional_urwid_widgets/tree/master/examples) and [`stand_alone_examples`](https://github.com/AFoeee/additional_urwid_widgets/tree/master/stand_alone_examples) include an example application.  
 In the event that this code is a bit too complex, here are also some simpler examples.
 
 ## Template
