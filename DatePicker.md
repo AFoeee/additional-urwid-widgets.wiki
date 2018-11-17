@@ -10,8 +10,7 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
 
 1. [Implementation](#implementation)
    1. [Constructor](#constructor)
-      1. [Mandatory parameters](#mandatory-parameters)
-      2. [Optional parameters](#optional-parameters)
+      1. [Optional parameters](#optional-parameters)
    2. [Enumerations](#enumerations)
       1. [DatePicker.DAY_FORMAT](#datepickerday_format)
       2. [DatePicker.PICKER](#datepickerpicker)
@@ -34,66 +33,48 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
 
 ## Constructor
 
-### Mandatory parameters
-
-* **`year`**: _int_  
-1 to 9999.
-
-* **`month`**: _int_  
-1 to 12.
-
-* **`day`**: _int_  
-1 to respective end.
-
-These values represent the date which will be selected right after the initialization. If this date is invalid, a `ValueError` is thrown.
-
 ### Optional parameters
 
-* **`date_range`**`= DatePicker.Range.ALL`: _[DatePicker.Range](#datepickerrange)_  
+* **`initial_date`**`= datetime.date.today()`: _[datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date)_ / _[datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)_  
+The date that is selected after the initialization.  
+This is the start/end of the date pool if a limitation is specified via the parameter `date_range`.
+
+* **`date_range`**`= DatePicker.RANGE.ALL`: _[DatePicker.RANGE](#datepickerrange)_  
 Limits the date pool. The initial date is always within this pool.
 
 * **`month_names`**`= calendar.month_name`: _indexable_  
 Expects something `indexable` with 13 `str` elements.  
-The first element is ignored and only serves the purpose of making the index equal to the numeric representation of a month. ('January' corresponds to '1', and so on.)
+The first element is ignored and only serves the purpose of making the index equal to the numeric representation of a month ('January' corresponds to '1', and so on).
 
 * **`day_names`**`= calendar.day_abbr`: _indexable_  
 Expects something `indexable` with 7 `str` elements.
 
-* **`day_format`**`= (DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH)`: _iterable_  
-The [`DatePicker.DayFormat`](#datepickerdayformat) values of the `iterable` are translated into columns of the day picker.  
-For example, `[DatePicker.DayFormat.WEEKDAY, DatePicker.DayFormat.DAY_OF_MONTH]` may result in `Sa 9`.  
+* **`day_format`**`= (DatePicker.DAY_FORMAT.WEEKDAY, DatePicker.DAY_FORMAT.DAY_OF_MONTH)`: _iterable_  
+The [`DatePicker.DAY_FORMAT`](#datepickerday_format) values of the `iterable` are translated into columns of the day picker.  
+For example, `[DatePicker.DAY_FORMAT.WEEKDAY, DatePicker.DAY_FORMAT.DAY_OF_MONTH]` may result in `Sa 9`.  
 
-* **`arrangement`**`= DatePicker.Arrangement.DAY_MONTH_YEAR`: _[DatePicker.Arrangement](#datepickerarrangement)_  
-Defines how the individual pickers are arranged.
+* **`columns`**`= (DatePicker.PICKER.DAY, DatePicker.PICKER.MONTH, DatePicker.PICKER.YEAR)`: _iterable_  
+The passed `iterable` is cloned and all [`DatePicker.PICKER`](#datepickerpicker) values are replaced with references to the corresponding pickers.  
+The updated `iterable` is then passed to the constructor of [`urwid.Columns`](http://urwid.org/reference/widget.html#columns).
+ 
+* **`modifier_key`**`= MODIFIER_KEY.CTRL`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
+That way the widget can be used in containers, even though those do use the same commands for navigation.
 
-* **`key_modifier`**`= KeyModifier.CTRL`: _[KeyModifier](../keymodifier)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to a keystroke. For example, `"up"` becomes `"ctrl up"`.  
-That way the widget can be used in containers, even though those do use the same keys for navigation.
+* **`return_unused_navigation_input`**`= False`: _bool_  
+If the minimum value of a picker has been reached and an attempt is made to select an even smaller value, the input is not swallowed by the widget, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
-* **`return_unused_navigation_keystroke`**`= False`: _bool_  
-If the minimum value of a picker has been reached and an attempt is made to select an even smaller value, the keystroke is not swallowed by the widget, but passed on. This allows other widgets to interpret it, but can result in losing the focus (which may not be a desirable behavior).
-
-* **`year_jump_length`**`= 50`: _int_  
-The year picker is changed by this value when `"page up"` / `"page down"` (+ modifier) is pressed.
-
-* **`min_width_each_picker`**`= 9`: _int_  
-Minimum width for each picker.
-
-* **`width_year_picker`**`= ("weight", 1)`: _iterable_  
-Expects one of the following structures: `[]`, `[int_width]` or `['weight', int_weight]`.  
-See also parameter `widget_list` of [`urwid.Columns`](http://urwid.org/reference/widget.html#urwid.Columns), for additional information.
-
-* **`width_month_picker`**`= ("weight", 1)`: _iterable_  
-See parameter `width_year_picker`.
-
-* **`width_day_picker`**`= ("weight", 1)`: _iterable_  
-See parameter `width_year_picker`.
+* **`year_jump_len`**`= 50`: _int_  
+The year picker is changed by this value when `"page up/down"`/`"mouse wheel up/down"` (+ modifier) is inputed.
 
 * **`space_between`**`= 2`: _int_  
 The space between each picker.
 
+* **`min_width_each_picker`**`= 9`: _int_  
+Minimum width for each picker.
+
 * **`year_align`**`= "center"`: _str_  
-Text alignment mode – typically `'left'`, `'center'` or `'right'`
+Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`month_align`**`= "center"`: _str_  
 See parameter `year_align`.
@@ -101,28 +82,28 @@ See parameter `year_align`.
 * **`day_align`**`= "center"`: _str_  
 See parameter `year_align`.
 
-* **`top_align`**`= "center"`: _str_  
+* **`topBar_align`**`= "center"`: _str_  
 See parameter `year_align`.
 
-* **`top_covered`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar depending on whether the corresponding picker has the focus or not.  
-Expects an `indexable` like `("text", "palette_item_when_focus", "palette_item_when_off_focus")`.
-  * `"text"` embraces characters such as `"▲"`, `"ᐃ"`, `"↑"`, `"⇧"`, `"⬆"` or  `"▼"`, `"ᐁ"`, `"↓"`, `"⇩"`, `"⬇"`.  
+* **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
+Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
+  * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"``.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`top_exposed`**`= ("───", None, None)`: _indexable_  
-See parameter `top_covered`.
+* **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+See parameter `topBar_endCovered_prop` with the difference that the first list item **is** visible.
 
-* **`bottom_align`**`= "center"`: _str_  
+* **`bottomBar_align`**`= "center"`: _str_  
 See parameter `year_align`.
 
-* **`bottom_covered`**`= ("▼", None, None)`: _indexable_  
-See parameter `top_covered`.
+* **`bottomBar_endCovered_prop`**`= ("▼", None, None)`: _indexable_  
+See parameter `topBar_endCovered_prop`.
 
-* **`bottom_exposed`**`= ("───", None, None)`: _indexable_  
-See parameter `top_covered`.
+* **`bottomBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+See parameter `topBar_endExposed_prop`.
 
-* **`highlight`**`= (None, None)`: _indexable_  
+* **`highlight_prop`**`= (None, None)`: _indexable_  
 Defines the color scheme of the display part depending on whether the corresponding picker has the focus or not.  
 Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_focus")`.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
@@ -167,7 +148,7 @@ See enum value `YEAR`.
 
 These values are passed to the constructor parameter `date_range` to limit the date pool.
 
-###### enum values:
+###### Enum values:
 
 * **_`ALL`_**`= 1`  
 From `0001-01-01` to `9999-12-31`.
@@ -184,17 +165,14 @@ From initial date to `9999-12-31`.
 
 ## Methods
 
-* **`get_date()`** -> _datetime.date_  
-Returns a `datetime.date` object.
+* **`get_date()`** -> _[datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date)_  
+Returns a _[`datetime.date`](https://docs.python.org/3/library/datetime.html#datetime.date)_ object.
 
-* **`set_date(year, month, day)`** -> _None_  
-If the passed date is valid, it is selected. Otherwise, a `ValueError` is thrown.  
-A date that is out of range is also invalid.
-  * **`year`**: _int_
-  * **`month`**: _int_
-  * **`day`**: _int_
+* **`set_date(date)`** -> _None_  
+Changes the displayed date to the specified one.
+  * **`date`**: _[datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date)_ / _[datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)_
 
-## Internal methods
+### Internal methods
 
 * **`_generate_item(cols, *, align="center")`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 Returns a list item, which is used in the day picker and month picker.
@@ -207,21 +185,70 @@ Returns a list of month items.
   * **`end`**: _int_
 
 * **`_generate_days(year, month)`** -> _list_   
-Returns a list of day items. The appearance depends on the parameter `day_format`.
+Returns a list of day items. The appearance depends on the constructor parameter `day_format`.
   * **`year`**: _int_
   * **`month`**: _int_
 
 * **`_year_has_changed(previous_year, current_year)`** -> _None_  
 Every time the year is changed, this method is called. It checks whether a shortened month list has to be set in the month picker and updates the day picker.
-  * **`previous_year`**: _int_ / _None_
-  * **`current_year`**: _int_ / _None_
+  * **`previous_year`**: _int_ 
+  * **`current_year`**: _int_ 
 
 * **`_month_has_changed(previous_position, current_position, *, previous_year=None)`** -> _None_  
 Every time the month is changed, this method is called. It updates the day picker.  
 The parameter `previous_year` is used when called from the method `_year_has_changed()`.
-  * **`previous_position`**: _int_ / _None_
-  * **`current_position`**: _int_ / _None_
+  * **`previous_position`**: _int_
+  * **`current_position`**: _int_
   * **`previous_year`**: _int_ / _None_
+
+## Variables
+
+### Internal variables
+
+* **`_initial_year`**: _int_  
+The year part of the constructor parameter `initial_date`.
+
+* **`_initial_month`**: _int_  
+See variable `_initial_year`.
+
+* **`_initial_day`**: _int_  
+See variable `_initial_year`.
+
+* **`_date_range`**: _[DatePicker.RANGE](#datepickerrange)_  
+See constructor parameter `date_range`.
+
+* **`_month_names`**: _indexable_  
+See constructor parameter `month_names`.
+
+* **`_day_names`**: _indexable_  
+See constructor parameter `day_names`.
+
+* **`_day_format`**: _iterable_  
+See constructor parameter `day_format`.
+
+* **_`_month_align`_**: _str_  
+See constructor parameter `month_align`.
+
+* **_`_day_align`_**: _str_  
+See constructor parameter `day_align`.
+
+* **_`_item_attr`_**: _dict_  
+The default style of a list entry.
+
+* **`_month_list`**: _list_  
+A full list of months.
+
+* **`_shortened_month_list`**: _list_  
+A shortened list of months that is used when the date pool is limited via the constructor parameter `date_range`.
+
+* **`_year_picker`**: _[IntegerPicker](./IntegerPicker)_  
+The year picker widget.
+
+* **`_month_picker`**: _[IndicativeListBox](./IndicativeListBox)_  
+The month picker widget.
+
+* **`_day_picker`**: _[IndicativeListBox](./IndicativeListBox)_  
+The day picker widget.
 
 
 ***
@@ -393,6 +420,8 @@ To quit the test program, use 'ctrl + c'.
 # Implementation
 
 ## Design decisions
+
+* The constructor parameters `month_names` and `day_names` are initialized with name lists of the module `calendar`. These lists are generated using the **locale** and should therefore correspond to the language of the respective user.
 
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
 
