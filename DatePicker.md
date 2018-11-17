@@ -475,6 +475,6 @@ This allows it to include other widgets into the date picker. See example [Label
 * Because each year usually has the same number of months, there is a list of month values, which is more or less always used.  
 The exception is when the date range is limited, because then the first or last year may have a shortened month list. This shortened list is generated at the beginning and used in the appropriate cases.
 
-* Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an [`IntegerPicker`](#./IntegerPicker) and generates the values only when they are needed.
+* Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an [`IntegerPicker`](./IntegerPicker) and generates the values only when they are needed.
 
-* Day picker and month picker are actually [`IndicativeListBox`](./IndicativeListBox) widgets. To mimic a selection widget, they are wrapped in a [urwid.BoxAdapter](http://urwid.org/reference/widget.html#boxadapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
+* Day picker and month picker are actually [`IndicativeListBox`](./IndicativeListBox) widgets. To mimic a selection widget, they are wrapped in a [`urwid.BoxAdapter`](http://urwid.org/reference/widget.html#boxadapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
