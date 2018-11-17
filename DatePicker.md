@@ -463,15 +463,18 @@ To quit the test program, use `ctrl + c`.
 
 * The constructor parameters `month_names` and `day_names` are by default initialized with lists obtained from the `calendar` module. These lists are generated using the **locale** and should therefore correspond to the system language of the user.
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
-
 * The presentation of months and weekdays can be changed by passing alternative values (e.g. abbreviations or numerical representations).
 
-* Since there are different needs regarding the appearance of the day picker, an iterable can be passed to `day_format`, which allows a customization of the presentation.
+* Since there are different needs regarding the appearance of the day picker, an iterable can be passed to the constructor parameter `day_format`, which allows a customization of the presentation.
+
+* The constructor parameter `columns` expects an `iterable`. It gets cloned and all [`DatePicker.PICKER`](#datepickerpicker) values get replaced by their corresponding picker.  
+This allows to include other widgets in the date picker. See example [Labeled pickers](#labeled-pickers) or [Rest of 2018](#rest-of-2018).
+
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`.)
 
 * Because each year usually has the same number of months, there is a list of month values, which is more or less always used.  
 The exception is when the date range is limited, because then the first or last year may have a shortened month list. This shortened list is generated at the beginning and used in the appropriate cases.
 
-* Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an `IntegerPicker` and generates the values only when they are needed.
+* Since only a relatively small section of the year range (1 - 9999) is likely to be used, the year picker is implemented as an [`IntegerPicker`](#./IntegerPicker) and generates the values only when they are needed.
 
-* Day picker and month picker are actually `IndicativeListBox` widgets. To mimic a selection widget, they are wrapped in a [urwid.BoxAdapter](http://urwid.org/reference/widget.html#urwid.BoxAdapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
+* Day picker and month picker are actually [`IndicativeListBox`](./IndicativeListBox) widgets. To mimic a selection widget, they are wrapped in a [urwid.BoxAdapter](http://urwid.org/reference/widget.html#boxadapter) with size 3. Since two rows are used for the bars, this size makes exactly one list item visible.
