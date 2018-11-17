@@ -256,13 +256,15 @@ The day picker widget.
 
 # Controls
 
-* By default, the modifier '**ctrl**' must be used in combination with the navigation keys so that the widget responds.
+* By default, in addition to the navigation commands listed below, **`ctrl`** must be pressed so that the pickers respond.  
+This can be changed via the constructor parameter `modifier_key`.
 
-* '**up**' (**↑**) or '**down**' (**↓**) to move one _step_length_.
+* **`up`** (**↑**) or **`down`** (**↓**) to change the value by one.
 
-* '**page up**' or '**page down**' to move one _jump_length_.
+* **`page up/down`** or **`mousewheel up/down`** to jump a certain amount.  
+This does only make a difference for the year picker.
 
-* '**home**' or '**end**' to jump to the corresponding end.
+* **`home`** or **`end`** to jump to the corresponding end.
 
 
 ***
@@ -280,137 +282,128 @@ The following examples focus on the creation of the `DatePicker`. They are actua
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
-    from urwid_datepicker import *
-    import urwid
+    import calendar
+    import datetime
+    from additional_urwid_widgets import DatePicker, MODIFIER_KEY      # installed via pip
+    import urwid                                                       # installed via pip
 
     PALETTE = [("reveal_focus",             "black",            "white"),
                ("dp_barActive_focus",       "light gray",       ""),
                ("dp_barActive_off_focus",   "black",            ""),
                ("dp_barInactive_focus",     "dark gray",        ""),
                ("dp_barInactive_off_focus", "black",            ""),
-               ("dp_placeholder_focus",     "",                 ""),
-               ("dp_placeholder_off_focus", "",                 ""),
                ("dp_highlight_focus",       "black",            "brown",   "standout"),
                ("dp_highlight_off_focus",   "white",            "black")]
 
 
-    class TestApp():
-        def __init__(self):
-            datepicker = # insert example here
+    # insert example here
+
+    pile = urwid.Pile([urwid.Text("press additionally the key modifier (default is 'ctrl')."),
+                       urwid.Divider(" "),
+                       dp])
             
-            main_widget = urwid.Filler(datepicker, "top")
-            
-            self.loop = urwid.MainLoop(main_widget,
-                                       PALETTE)
+    loop = urwid.MainLoop(urwid.Filler(pile, "top"),
+                          PALETTE)
+    loop.run()
 
-        def start(self):
-            self.loop.run()
-
-
-    # run TestApp
-    TestApp().start()
-
-To quit the test program, use 'ctrl + c'.
+To quit the test program, use `ctrl + c`.
 
 ## Minimal
     
-    DatePicker(2018, 10, 23,                             # Initial date: 23 October 2018
-               highlight=("reveal_focus", None))         # By default, the focused picker is not highlighted.
+    dp = DatePicker(highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 ![Demonstration of example 'Minimal'](https://i.imgur.com/ngppRFF.png)
 
-## Limited range
+## Not Today
+    not_today = datetime.date(2018, 2, 20)
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               date_range=DatePicker.Range.ONLY_FUTURE)  # Limits the date pool to future dates.
+    dp = DatePicker(initial_date=not_today,
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
+## Limited range
+    
+    dp = DatePicker(date_range=DatePicker.RANGE.ONLY_FUTURE,      # Limits the date pool to future dates
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'Limited Range'](https://i.imgur.com/91lDpuR.png)
 
-## No KeyModifier
+## No modifier key
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               key_modifier=KeyModifier.NONE)
+    dp = DatePicker(modifier_key=MODIFIER_KEY.NONE,
+                highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
 ## Numerical months
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               month_names=[str(i) for i in range(13)])  # pass a list with strings
+    dp = DatePicker(month_names=[str(i) for i in range(13)],      # pass a list with strings
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'Numerical months'](https://i.imgur.com/lra1j36.png)
 
 ## Two digit day
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT])
+    dp = DatePicker(day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH_TWO_DIGIT],
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'Two digit day'](https://i.imgur.com/sIooSQ9.png)
 
 ## Arrange the pickers differently
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY)
+    dp = DatePicker(columns=(DatePicker.PICKER.YEAR, DatePicker.PICKER.MONTH, DatePicker.PICKER.DAY),
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'Arrange the pickers differently'](https://i.imgur.com/vjFWfAF.png)
 
 ## ISO-8601
 
-    DatePicker(2018, 10, 23,                          
-               highlight=("reveal_focus", None),
-               month_names=[str(i).zfill(2) for i in range(13)],
-               day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
-               arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY)
+    dp = DatePicker(month_names=[str(i).zfill(2) for i in range(13)],
+                    day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH_TWO_DIGIT],
+                    columns=(DatePicker.PICKER.YEAR, DatePicker.PICKER.MONTH, DatePicker.PICKER.DAY),
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'ISO-8601'](https://i.imgur.com/xdRZFIL.png)
 
 ## Stylish
 
-    DatePicker(2018, 10, 23,
-               top_covered=("ᐃ",  "dp_barActive_focus", "dp_barActive_off_focus"),
-               top_exposed=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
-               bottom_covered=("ᐁ",  "dp_barActive_focus", "dp_barActive_off_focus"), 
-               bottom_exposed=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"), 
-               highlight=("dp_highlight_focus", "dp_highlight_off_focus"))
+    dp = DatePicker(topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_off_focus"),
+                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_ focus"),
+                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_off_focus"),
+                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
+                    highlight_prop=("dp_highlight_focus", "dp_highlight_off_focus"))
+
 ![Demonstration of example "stylish"](https://i.imgur.com/nafB32m.png)
 
 ## Compact
 
-    DatePicker(2018, 10, 23,
-               highlight=("reveal_focus", None),
-               month_names=[str(i) for i in range(13)],
-               day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
-               min_width_each_picker=4,
-               width_day_picker=[4],
-               width_month_picker=[4],
-               width_year_picker=[6],
-               space_between=1)
+    dp = DatePicker(month_names=[str(i) for i in range(13)],
+                    day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH_TWO_DIGIT],
+                    columns=((4, DatePicker.PICKER.DAY), (4, DatePicker.PICKER.MONTH), (6, DatePicker.PICKER.YEAR)),
+                    min_width_each_picker=4,
+                    space_between=1,
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'compact'](https://i.imgur.com/w26PwTJ.png)
 
 ## Other ratio
 
-    DatePicker(2018, 10, 23,
-               highlight=("reveal_focus", None),
-               day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
-               min_width_each_picker=4,
-               width_day_picker=["weight", 1],
-               width_month_picker=["weight", 2],
-               width_year_picker=["weight", 2])
+    dp = DatePicker(day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH_TWO_DIGIT],
+                    columns=(("weight", 1, DatePicker.PICKER.DAY), ("weight", 2, DatePicker.PICKER.MONTH), ("weight", 2, DatePicker.PICKER.YEAR)),
+                    min_width_each_picker=4,
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
 ![Demonstration of example 'Other ratio'](https://i.imgur.com/geZj6UL.png)
 
 ## ISO-8601 + Styled + Compact
 
-    DatePicker(2018, 10, 23,
-               month_names=[str(i).zfill(2) for i in range(13)],
-               day_format=[DatePicker.DayFormat.DAY_OF_MONTH_TWO_DIGIT],
-               arrangement=DatePicker.Arrangement.YEAR_MONTH_DAY,
-               min_width_each_picker=4,
-               width_day_picker=(4,),
-               width_month_picker=(4,),
-               width_year_picker=(6,),
-               space_between=1,
-               top_covered=("ᐃ",  "dp_barActive_focus", "dp_barActive_off_focus"),
-               top_exposed=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
-               bottom_covered=("ᐁ",  "dp_barActive_focus", "dp_barActive_off_focus"), 
-               bottom_exposed=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"), 
-               highlight=("dp_highlight_focus", "dp_highlight_off_focus"))
+    dp = DatePicker(month_names=[str(i).zfill(2) for i in range(13)],
+                    day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH_TWO_DIGIT],
+                    columns=((6, DatePicker.PICKER.YEAR), (4, DatePicker.PICKER.MONTH), (4, DatePicker.PICKER.DAY)),
+                    min_width_each_picker=4,
+                    space_between=1,
+                    topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_off_focus"),
+                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_ focus"),
+                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_off_focus"),
+                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
+                    highlight_prop=("dp_highlight_focus", "dp_highlight_off_focus"))
+
 ![Demonstration of example 'ISO-8601 + Styled'](https://i.imgur.com/nVyj0Lp.png)
 
 
