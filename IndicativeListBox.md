@@ -104,9 +104,14 @@ These values can be passed instead of an int to methods which select list items.
 
 ###### Enum values:
 
-* **_`LAST`_**  represents the last valid index.
-* **_`MIDDLE`_** represents an index in the middle of the body.
-* **_`RANDOM`_** represents a random index.
+* **_`LAST`_**`= 1`  
+Represents the last valid index.
+
+* **_`MIDDLE`_**`= 2`  
+Represents an index in the middle of the body.
+
+* **_`RANDOM`_**`= 3`  
+Represents a random index.
 
 
 ***
