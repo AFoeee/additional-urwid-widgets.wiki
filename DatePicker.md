@@ -31,8 +31,11 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
    9. [Different picker arrangement](#different-picker-arrangement)
    10. [ISO-8601](#iso-8601)
    11. [Stylish](#stylish)
-11. [Stylish](#stylish)
-
+   12. [Compact](#compact)
+   13. [Other ratio](#other-ratio)
+   14. [ISO-8601 + Styled + Compact](#iso-8601--styled--compact)
+   15. [Labeled Pickers](#labeled-pickers)
+   16. [Rest of 2018](#rest-of-2018)
 4. [Design Decisions](#design-decisions)
 
 
@@ -329,12 +332,14 @@ To quit the test program, use `ctrl + c`.
     dp = DatePicker(initial_date=not_today,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
+![Demonstration of example 'Not today'](https://i.imgur.com/ypx4mYX.png)
+
 ## Only Future
     
     dp = DatePicker(date_range=DatePicker.RANGE.ONLY_FUTURE,      # Limits the date pool to future dates
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
-![Demonstration of example 'Limited Range'](https://i.imgur.com/91lDpuR.png)
+![Demonstration of example 'Only Future'](https://i.imgur.com/91lDpuR.png)
 
 ## No modifier key
 
@@ -360,7 +365,7 @@ To quit the test program, use `ctrl + c`.
     dp = DatePicker(columns=(DatePicker.PICKER.YEAR, DatePicker.PICKER.MONTH, DatePicker.PICKER.DAY),
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
-![Demonstration of example 'Arrange the pickers differently'](https://i.imgur.com/vjFWfAF.png)
+![Demonstration of example 'Different picker arrangement'](https://i.imgur.com/vjFWfAF.png)
 
 ## ISO-8601
 
@@ -390,7 +395,7 @@ To quit the test program, use `ctrl + c`.
                     space_between=1,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
-![Demonstration of example 'compact'](https://i.imgur.com/w26PwTJ.png)
+![Demonstration of example 'Compact'](https://i.imgur.com/w26PwTJ.png)
 
 ## Other ratio
 
@@ -414,17 +419,49 @@ To quit the test program, use `ctrl + c`.
                     bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
                     highlight_prop=("dp_highlight_focus", "dp_highlight_off_focus"))
 
-![Demonstration of example 'ISO-8601 + Styled'](https://i.imgur.com/nVyj0Lp.png)
+![Demonstration of example 'ISO-8601 + Styled + compact'](https://i.imgur.com/nVyj0Lp.png)
+
+## Labeled Pickers
+
+    day_label = urwid.Filler(urwid.Text("day:", "right"))
+    boxed_day_label = urwid.BoxAdapter(day_label, 3)
+
+    month_label = urwid.Filler(urwid.Text("month:", "right"))
+    boxed_month_label = urwid.BoxAdapter(month_label, 3)
+
+    year_label = urwid.Filler(urwid.Text("year:", "right"))
+    boxed_year_label = urwid.BoxAdapter(year_label, 3)
+
+    columns = (boxed_day_label, DatePicker.PICKER.DAY,
+               boxed_month_label, DatePicker.PICKER.MONTH,
+               boxed_year_label, DatePicker.PICKER.YEAR)
+
+    dp = DatePicker(month_names=[str(i) for i in range(13)],
+                    day_format=[DatePicker.DAY_FORMAT.DAY_OF_MONTH],
+                    columns=columns,
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
+![Demonstraion of example 'Labeled pickers'](https://i.imgur.com/8PUK1Bh.png)
+
+## Rest of 2018
+
+    year = urwid.Filler(urwid.Text("2018", "center"))
+    boxed_year = urwid.BoxAdapter(year, 3)
+
+    dp = DatePicker(datetime.date(2018, 2, 20),
+                    date_range=DatePicker.RANGE.ONLY_FUTURE,
+                    columns=(DatePicker.PICKER.DAY, DatePicker.PICKER.MONTH, boxed_year),
+                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
+
+![Demonstraion of example 'Rest of 2018'](https://i.imgur.com/sRU7bxK.png)
 
 
 ***
 
 
-# Implementation
+# Design decisions
 
-## Design decisions
-
-* The constructor parameters `month_names` and `day_names` are initialized with name lists of the module `calendar`. These lists are generated using the **locale** and should therefore correspond to the language of the respective user.
+* The constructor parameters `month_names` and `day_names` are by default initialized with lists obtained from the `calendar` module. These lists are generated using the **locale** and should therefore correspond to the system language of the user.
 
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a `KeyModifier` can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. ('up' -> 'ctrl up'.)
 
