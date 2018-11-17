@@ -23,6 +23,16 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
 3. [Examples](#examples)
    1. [Template](#template)
    2. [Minimal](#minimal)
+   3. [Not Today](#not-today)
+   4. [Only Future](#only-future)
+   5. [No modifier key](#no-modifier-key)
+   7. [Numerical months](#numerical-months)
+   8. [Two digit day](#two-digit-day)
+   9. [Different picker arrangement](#different-picker-arrangement)
+   10. [ISO-8601](#iso-8601)
+   11. [Stylish](#stylish)
+11. [Stylish](#stylish)
+
 4. [Design Decisions](#design-decisions)
 
 
@@ -319,7 +329,7 @@ To quit the test program, use `ctrl + c`.
     dp = DatePicker(initial_date=not_today,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
-## Limited range
+## Only Future
     
     dp = DatePicker(date_range=DatePicker.RANGE.ONLY_FUTURE,      # Limits the date pool to future dates
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
@@ -345,7 +355,7 @@ To quit the test program, use `ctrl + c`.
 
 ![Demonstration of example 'Two digit day'](https://i.imgur.com/sIooSQ9.png)
 
-## Arrange the pickers differently
+## Different picker arrangement
 
     dp = DatePicker(columns=(DatePicker.PICKER.YEAR, DatePicker.PICKER.MONTH, DatePicker.PICKER.DAY),
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
