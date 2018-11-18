@@ -26,7 +26,7 @@ It seems that the python library [`urwid`](http://urwid.org/index.html) does not
    3. [Not Today](#not-today)
    4. [Only Future](#only-future)
    5. [No modifier key](#no-modifier-key)
-   6. [Modifier key: 'shift'](#modifier-key----shift--)
+   6. [Modifier key: 'shift'](#modifier-key-shift)
    7. [Numerical months](#numerical-months)
    8. [Two digit day](#two-digit-day)
    9. [Different picker arrangement](#different-picker-arrangement)
