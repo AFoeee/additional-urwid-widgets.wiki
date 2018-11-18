@@ -48,10 +48,10 @@ The minimal value must be less than or equal to `max_v`.
 The maximal value must be greater than or equal to `min_v`.
 
 * **`step_len`**`= 1`: _int_  
-This specifies the amount by which the current value is reduced or increased when the `up`/`down` keys are pressed.
+This specifies the amount by which the current value is reduced or increased when the **up**/**down** keys are pressed.
 
 * **`jump_len`**`= 100`: _int_  
-This specifies the amount by which the current value is reduced or increased when `page up/down` or `mouse wheel up/down` is inputted.
+This specifies the amount by which the current value is reduced or increased when **page up/down** or **mouse wheel up/down** is inputted.
 
 * **`on_selection_change`**`= None`: _callable_ / _None_  
 A hook which is triggered when the current values changes.
@@ -60,7 +60,7 @@ A hook which is triggered when the current values changes.
 If `True`, the hook is executed right after the initialization.
 
 * **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
+Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, **up** becomes **ctrl up**.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
 * **`ascending`**`= True`: _bool_  
@@ -188,7 +188,7 @@ See constructor parameter `ascending`.
 See constructor parameter `return_unused_navigation_input`.
 
 * **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
-A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
+A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an `urwid.AttrMap`.
 
 * **`_bottom_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 See variable `_top_bar`.
@@ -234,7 +234,7 @@ See variable `_topBar_endCovered_offFocus`.
 See constructor parameter `display_syntax`.
 
 * **`_display`**: _[SelectableRow](./SelectableRow)_  
-A [`SelectableRow`](./SelectableRow) widget, that is used to display the current value.
+A `SelectableRow`, that is used to display the current value.
 
 
 ***
@@ -242,11 +242,11 @@ A [`SelectableRow`](./SelectableRow) widget, that is used to display the current
 
 # Controls
 
-* **`up`** (**↑**) or **`down`** (**↓**) to move `step_len`.  
+* **up** (**↑**) or **down** (**↓**) to move `step_len`.  
 
-* **`page up/down`** or **`mouse wheel up/down`** to move `jump_len`.
+* **page up/down** or **mouse wheel up/down** to move `jump_len`.
 
-* **`home`** or **`end`** to jump to the minimum/maximum.
+* **home** or **end** to jump to the minimum/maximum.
 
 * The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See constructor parameter `modifier_key`.
 
@@ -283,7 +283,7 @@ The following examples focus on the creation of `IntegerPicker`. They are actual
                           PALETTE)
     loop.run()
 
-To quit the test program, use `ctrl + c`.
+To quit the test program, press **ctrl + c**.
 
 ## Minimal
 
@@ -349,13 +349,11 @@ To quit the test program, use `ctrl + c`.
                        return_unused_navigation_input=False,
                        display_prop=("reveal_focus", None))
 
-
     pile = urwid.Pile([urwid.Text("The IntegerPicker responds only if 'ctrl' is pressed."),
                        urwid.Divider(" "),
                        urwid.Button("a button"),
                        ip,
                        urwid.Button("another button")])
-
 
     loop = urwid.MainLoop(urwid.Filler(pile, "top"),
                           PALETTE)
@@ -376,7 +374,7 @@ To quit the test program, use `ctrl + c`.
 * If the selection changes and a callable was passed to the constructor, a hook is executed.  
 Optionally, the initialization can also be considered as a selection change.
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`)
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed (**up** -> **ctrl up**).
 
 * `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed down without allowing the focus to move to the next widget.
 
