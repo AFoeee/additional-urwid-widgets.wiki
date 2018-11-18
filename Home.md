@@ -1,9 +1,21 @@
-Welcome to the additional_urwid_widgets wiki!
+_Welcome to the additional_urwid_widgets wiki!_
+
+
+***
+
 
 ## Enumerations
-* [MODIFIER_KEY](./MODIFIER_KEY)
+* [**MODIFIER_KEY**](./MODIFIER_KEY)  
+Represents modifier keys such as **ctrl**, **shift** and so on.
 
 ## Widgets
-* [DatePicker](./DatePicker)
-* [IndicativeListBox](./IndicativeListBox)
-* [IntegerPicker](./IntegerPicker)
+* [**DatePicker**](./DatePicker)  
+A (rudimentary) date picker.
+
+* [**IndicativeListBox**](./IndicativeListBox)  
+A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) with additional bars to indicate hidden list items.
+
+* [**IntegerPicker**](./IntegerPicker)  
+A selector for integer numbers.
+
+
