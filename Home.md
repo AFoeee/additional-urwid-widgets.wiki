@@ -19,6 +19,6 @@ A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) with additio
 A selector for integer numbers.
 
 * [**SelectableRow**](./SelectableRow)  
-Wraps urwid.Columns to make it selectable.
+Wraps [`urwid.Columns`](http://urwid.org/reference/widget.html#columns) to make it selectable.
 
 
