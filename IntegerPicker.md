@@ -92,7 +92,7 @@ See parameter `topBar_endCovered_prop` (applied to the bottom).
 See parameter `topBar_endExposed_prop` (applied to the bottom).
 
 * **`display_syntax`**`= "{}"`: _str_  
-The specified `str` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the current value, to allow formatting it.  
+The specified `str` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the current value, to allow formatting it. (See example [Display formatted value](#display-formatted-value).)  
 
 * **`display_align`**`= "center"`: _str_  
 See parameter `topBar_align`.
