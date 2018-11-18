@@ -53,7 +53,7 @@ A hook which is triggered when the selection changes.
 If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
 
 * **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
+Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, **up** becomes **ctrl up**.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
 * **`return_unused_navigation_input`**`= True`: _bool_  
@@ -221,7 +221,7 @@ See constructor parameter `modifier_key`.
 See constructor parameter `return_unused_navigation_input`.
 
 * **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
-A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
+A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an `urwid.AttrMap`.
 
 * **`_bottom_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 See variable `_top_bar`.
@@ -279,12 +279,12 @@ Stores the original appearance of the off focus highlighted list item.
 
 # Controls
 
-* **`up`** (**↑**) or **`down`** (**↓**) to move one row.  
-Visible rows can also be **`left clicked`** to select them.
+* **up** (**↑**) or **down** (**↓**) to move one row.  
+Visible rows can also be **left clicked** to select them.
 
-* **`page up/down`** or **`mouse wheel up/down`** to move one list box length.
+* **page up/down** or **mouse wheel up/down** to move one list box length.
 
-* **`home`** or **`end`** to jump to the corresponding end.
+* **home** or **end** to jump to the corresponding end.
 
 * The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See constructor parameter `modifier_key`.
 
@@ -329,7 +329,7 @@ The following examples focus on the creation of `IndicativeListBox`. They are ac
                           PALETTE)
     loop.run()
 
-To quit the test program, use `ctrl + c`.
+To quit the test program, press **ctrl + c**.
 
 ## Minimal
 
@@ -414,8 +414,8 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 
 ![Demonstraion of example 'Styled in context with other widgets'](https://i.imgur.com/83lf81k.png)
 
-The `IndicativeListBox`does only respond if you press **ctrl** in addition to the navigation keys.  
-To quit the test program, use **ctrl + c**.
+The `IndicativeListBox` does only respond if you press **ctrl** in addition to the navigation input.  
+To quit the test program, press **ctrl + c**.
 
 
 ***
@@ -426,7 +426,7 @@ To quit the test program, use **ctrl + c**.
 * If the selection changes and a callable was passed to the constructor, a hook is executed.  
 Optionally, the initialization and `set_body()` can also be considered as a selection change.
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`)
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to navigation input if the appropriate modifier is additionally pressed. (**up** -> **ctrl up**)
 
 * `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed down without allowing the focus to move to the next widget.
 
@@ -442,7 +442,7 @@ Therefore, the off-focus highlighting is implemented by temporarily changing the
 * The minimum space for `IndicativeListBox` are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
 If fewer lines are available, a placeholder is displayed instead.
 
-* When the placeholder is displayed, all keystrokes are returned so that they can be interpreted by other widgets.
+* When the placeholder is displayed, all input is refused so that it can be interpreted by other widgets.
 
 * The change of the appearance takes place in the `render()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
 
