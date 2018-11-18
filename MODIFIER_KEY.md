@@ -46,12 +46,12 @@ Represents **shift + alt + control**.
 
 
 ## Methods
-* **_`append_to(text, separator=" ")`_** -> _str_  
+* **`append_to(text, separator=" ")`** -> _str_  
 Adds the respective modifier behind the `text` and returns the result.
   * **`text`**: _str_  
   * **`separator`**: _str_  
 
-* **_`prepend_to(text, separator=" ")`_** -> _str_  
+* **`prepend_to(text, separator=" ")`** -> _str_  
 Adds the respective modifier in front of `text` and returns the result.
   * **`text`**: _str_  
   * **`separator`**: _str_  
