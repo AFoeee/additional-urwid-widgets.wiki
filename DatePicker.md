@@ -122,9 +122,6 @@ Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 
-***
-
-
 ## Enumerations
 
 ### DatePicker.DAY_FORMAT
@@ -171,9 +168,6 @@ From `0001-01-01` to initial date.
 
 * **_`ONLY_FUTURE`_**`= 3`  
 From initial date to `9999-12-31`.
-
-
-***
 
 
 ## Methods
