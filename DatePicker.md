@@ -100,7 +100,7 @@ See parameter `year_align`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
@@ -118,7 +118,7 @@ See parameter `topBar_endExposed_prop`.
 
 * **`highlight_prop`**`= (None, None)`: _indexable_  
 Defines the color scheme of the display part depending on whether the corresponding picker has the focus or not.  
-Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_focus")`.
+Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_offFocus")`.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 
@@ -296,11 +296,11 @@ The following examples focus on the creation of the `DatePicker`. They are actua
 
     PALETTE = [("reveal_focus",             "black",            "white"),
                ("dp_barActive_focus",       "light gray",       ""),
-               ("dp_barActive_off_focus",   "black",            ""),
+               ("dp_barActive_offFocus",   "black",            ""),
                ("dp_barInactive_focus",     "dark gray",        ""),
-               ("dp_barInactive_off_focus", "black",            ""),
+               ("dp_barInactive_offFocus", "black",            ""),
                ("dp_highlight_focus",       "black",            "brown",   "standout"),
-               ("dp_highlight_off_focus",   "white",            "black")]
+               ("dp_highlight_offFocus",   "white",            "black")]
 
 
     # insert example here
@@ -372,11 +372,11 @@ To quit the test program, press **ctrl + c**.
 
 ## Stylish
 
-    dp = DatePicker(topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_off_focus"),
-                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_ focus"),
-                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_off_focus"),
-                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
-                    highlight_prop=("dp_highlight_focus", "dp_highlight_off_focus"))
+    dp = DatePicker(topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_offFocus"),
+                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_offFocus"),
+                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_offFocus"),
+                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_offFocus"),
+                    highlight_prop=("dp_highlight_focus", "dp_highlight_offFocus"))
 
 ![Demonstration of example "stylish"](https://i.imgur.com/nafB32m.png)
 
@@ -407,11 +407,11 @@ To quit the test program, press **ctrl + c**.
                     columns=((6, DatePicker.PICKER.YEAR), (4, DatePicker.PICKER.MONTH), (4, DatePicker.PICKER.DAY)),
                     min_width_each_picker=4,
                     space_between=1,
-                    topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_off_focus"),
-                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_ focus"),
-                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_off_focus"),
-                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_off_focus"),
-                    highlight_prop=("dp_highlight_focus", "dp_highlight_off_focus"))
+                    topBar_endCovered_prop=("ᐃ", "dp_barActive_focus", "dp_barActive_offFocus"),
+                    topBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_offFocus"),
+                    bottomBar_endCovered_prop=("ᐁ", "dp_barActive_focus", "dp_barActive_offFocus"),
+                    bottomBar_endExposed_prop=("───", "dp_barInactive_focus", "dp_barInactive_offFocus"),
+                    highlight_prop=("dp_highlight_focus", "dp_highlight_offFocus"))
 
 ![Demonstration of example 'ISO-8601 + Styled + compact'](https://i.imgur.com/nVyj0Lp.png)
 
