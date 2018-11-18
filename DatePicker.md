@@ -71,14 +71,14 @@ The passed `iterable` is cloned and all [`DatePicker.PICKER`](#datepickerpicker)
 The updated `iterable` is then passed to the constructor of [`urwid.Columns`](http://urwid.org/reference/widget.html#columns).
  
 * **`modifier_key`**`= MODIFIER_KEY.CTRL`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
-Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
+Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, **up** becomes **ctrl up**.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
 * **`return_unused_navigation_input`**`= False`: _bool_  
 If the minimum value of a picker has been reached and an attempt is made to select an even smaller value, the input is not swallowed by the widget, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
 * **`year_jump_len`**`= 50`: _int_  
-The year picker is changed by this value when `"page up/down"`/`"mouse wheel up/down"` (+ modifier) is inputed.
+The year picker is changed by this value when **page up/down**/**mouse wheel up/down** (+ modifier) is inputed.
 
 * **`space_between`**`= 2`: _int_  
 The space between each picker.
@@ -173,7 +173,7 @@ From initial date to `9999-12-31`.
 ## Methods
 
 * **`get_date()`** -> _[datetime.date](https://docs.python.org/3/library/datetime.html#datetime.date)_  
-Returns a _[`datetime.date`](https://docs.python.org/3/library/datetime.html#datetime.date)_ object.
+Returns a `datetime.date` object.
 
 * **`set_date(date)`** -> _None_  
 Changes the displayed date to the specified one.
@@ -266,12 +266,12 @@ The day picker widget.
 * By default, in addition to the navigation commands listed below, **`ctrl`** must be pressed so that the pickers respond.  
 This can be changed via the constructor parameter `modifier_key`.
 
-* **`up`** (**↑**) or **`down`** (**↓**) to change the value by one.
+* **up** (**↑**) or **down** (**↓**) to change the value by one.
 
-* **`page up/down`** or **`mousewheel up/down`** to jump a certain amount.  
+* **page up/down** or **mousewheel up/down** to jump a certain amount.  
 This does only make a difference for the year picker.
 
-* **`home`** or **`end`** to jump to the corresponding end.
+* **home** or **end** to jump to the corresponding end.
 
 
 ***
@@ -313,7 +313,7 @@ The following examples focus on the creation of the `DatePicker`. They are actua
                           PALETTE)
     loop.run()
 
-To quit the test program, use `ctrl + c`.
+To quit the test program, press **ctrl + c**.
 
 ## Minimal
     
@@ -464,7 +464,7 @@ To quit the test program, use `ctrl + c`.
 * The constructor parameter `columns` expects an `iterable`. It gets cloned and all [`DatePicker.PICKER`](#datepickerpicker) values get replaced by their corresponding picker. The modified `iterable` is then passed to [`urwid.Columns`](http://urwid.org/reference/widget.html#columns).  
 This allows it to inject other widgets into the date picker. See example [Labeled pickers](#labeled-pickers) or [Rest of 2018](#rest-of-2018).
 
-* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`.)
+* To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to the key stroke if the appropriate modifier is additionally pressed (**up** -> **ctrl up**).
 
 * Because each year usually has the same number of months, there is a list of month values, which is more or less always used.  
 The exception is when the date range is limited, because then the first or last year may have a shortened month list. This shortened list is generated at the beginning and used in the appropriate cases.
