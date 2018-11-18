@@ -1,4 +1,4 @@
-A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden items.  
+A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) does not make it obvious that due to limited space only a part of the list items is displayed. Therefore I've added bars at the top and bottom to indicate hidden elements.  
 
 ![Demonstration of IndicativeListBox](https://camo.githubusercontent.com/777091efe54678ec43b5f08aa5e35f83f7ad0ba0/68747470733a2f2f692e696d6775722e636f6d2f323156316b6e682e706e67)
 
