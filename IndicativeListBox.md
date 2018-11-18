@@ -369,6 +369,8 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 
 ## Styled version in context with other widgets
 
+This example is not executed in the context described above, but stands alone.
+
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
