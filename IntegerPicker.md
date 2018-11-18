@@ -329,7 +329,39 @@ To quit the test program, use `ctrl + c`.
 
 ## In context with other widgets
 
-![Demonstration of example 'In context with other widgets']()
+    #! /usr/bin/env python3
+    # -*- coding: utf-8 -*-
+
+    from additional_urwid_widgets import IntegerPicker, MODIFIER_KEY        # installed via pip
+    import urwid                                                            # installed via pip
+
+    # Color schemes that specify the appearance off focus and in focus.
+    PALETTE = [("reveal_focus",              "black",             "white"),
+               ("ip_display_focus",          "black",             "brown",   "standout"),
+               ("ip_display_offFocus",       "white",             "black"),
+               ("ip_barActive_focus",        "light gray",        ""),
+               ("ip_barActive_offFocus",     "black",             ""),
+               ("ip_barInactive_focus",      "dark gray",         ""),
+               ("ip_barInactive_offFocus",   "black",             "")]
+
+    ip = IntegerPicker(0,
+                       modifier_key=MODIFIER_KEY.CTRL,
+                       return_unused_navigation_input=False,
+                       display_prop=("reveal_focus", None))
+
+
+    pile = urwid.Pile([urwid.Text("The IntegerPicker responds only if 'ctrl' is pressed."),
+                       urwid.Divider(" "),
+                       urwid.Button("a button"),
+                       ip,
+                       urwid.Button("another button")])
+
+
+    loop = urwid.MainLoop(urwid.Filler(pile, "top"),
+                          PALETTE)
+    loop.run()
+
+![Demonstration of example 'In context with other widgets'](https://i.imgur.com/OfH7UzQ.png)
 
 
 ***
@@ -337,27 +369,20 @@ To quit the test program, use `ctrl + c`.
 
 # Design decisions
 
+* The purpose of the widget is to make a larger range of numbers selectable without generating all values as list entries, as this can be time consuming.
+
+* For lack of meaningful limits, I used the two extreme index values.
+
 * If the selection changes and a callable was passed to the constructor, a hook is executed.  
-Optionally, the initialization and `set_body()` can also be considered as a selection change.
+Optionally, the initialization can also be considered as a selection change.
 
 * To allow the selection of values even when the surrounding widget uses the same navigation keys, a [`MODIFIER_KEY`](./MODIFIER_KEY) can be passed. If so the widget will only  respond to a navigation key stroke if the appropriate modifier is additionally pressed. (`up` -> `ctrl up`)
 
 * `return_unused_navigation_keystroke` can be used to make scrolling more convenient, as the arrow keys can be held pressed down without allowing the focus to move to the next widget.
 
-* Every widget in `body` is wrapped in an [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap). That way off-focus highlighting is enabled.
-
-* The highlighting in `urwid` is bound to the focus. This means that the selected item is only distinguishable as long as the widget has the focus.  
-Therefore, the off-focus highlighting is implemented by temporarily changing the color scheme of the selected item. This change is reversed as soon as the widget has the focus again, because then the regular highlighting takes effect.
-
-* For convenience, positions that are out of range do not result in exceptions when selecting. Instead, the nearest valid position is used. (Negative values result in 0. Too large values result in the last index.)
+* The widget does not display the number directly, but uses the `display_syntax` string on which [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format) is called.  
+This makes it possible to format the number for better readability. See example [Display formatted value](#display-formatted-value).
 
 * The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, that are wrapped in [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
 
-* The minimum space for `IndicativeListBox` are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
-If fewer lines are available, a placeholder is displayed instead.
-
-* When the placeholder is displayed, all keystrokes are returned so that they can be interpreted by other widgets.
-
 * The change of the appearance takes place in the `render()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
-
-* The procedure for determining which ends of the list are currently visible is a modification of `urwid.ListBox.ends_visible()`. The only real difference is that in addition the number of elements above/below the displayed section is calculated.
