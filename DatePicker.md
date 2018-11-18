@@ -295,6 +295,7 @@ The following examples focus on the creation of the `DatePicker`. They are actua
     from additional_urwid_widgets import DatePicker, MODIFIER_KEY      # installed via pip
     import urwid                                                       # installed via pip
 
+    # Color schemes that specify the appearance off focus and on focus.
     PALETTE = [("reveal_focus",             "black",            "white"),
                ("dp_barActive_focus",       "light gray",       ""),
                ("dp_barActive_offFocus",    "black",            ""),
