@@ -34,15 +34,15 @@ https://stackoverflow.com/questions/52106244/how-do-you-combine-multiple-tui-for
 
 ### Mandatory parameters
 
-* **`contents`**: _list_like_object_  
+* **_`contents`_**: _list_like_object_  
 The elements are translated into [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, which form the content of the columns.
 
 ### Optional parameters
 
-* **`align`**`= "left"`: _str_  
+* **_`align`_**`= "left"`: _str_  
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
-* **`on_select`**`= None`: _callable_ / _None_  
+* **_`on_select`_**`= None`: _callable_ / _None_  
 A hook which defines the behavior that is executed when **enter** is pressed.
 
 
@@ -55,15 +55,15 @@ Replaces the current content with a new one. See constructor parameter `contents
 
 ## Variables
 
-* **`contents`**: _list_like_object_  
+* **_`contents`_**: _list_like_object_  
 Holds the displayed values.
 
-* **`on_select`**: _callable_ / _None_  
+* **_`on_select`_**: _callable_ / _None_  
 See constructor parameter `on_select`.
 
 ### Internal Variables
 
-* **`_columns`**: [_urwid.Columns_](http://urwid.org/reference/widget.html#columns)  
+* **_`_columns`_**: [_urwid.Columns_](http://urwid.org/reference/widget.html#columns)  
 The original widget that is wrapped. This is used for updating the content.
 
 
