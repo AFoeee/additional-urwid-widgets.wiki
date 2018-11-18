@@ -329,6 +329,8 @@ To quit the test program, press **ctrl + c**.
 
 ## In context with other widgets
 
+This example is not executed in the context described above, but stands alone.
+
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
