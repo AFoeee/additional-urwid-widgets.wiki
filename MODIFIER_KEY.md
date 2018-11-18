@@ -20,14 +20,29 @@ Not every combination of modifier and key is useful.
 
 ## Enum values:
 
-* **_`NONE`_** represents **no modifier**  
-* **_`SHIFT`_** represents **shift**  
-* **_`ALT`_** represents **alt**  
-* **_`CTRL`_** represents **control**  
-* **_`SHIFT_ALT`_** represents **shift + alt**   
-* **_`SHIFT_CTRL`_** represents **shift + control**  
-* **_`ALT_CTRL`_** represents **alt + control**  
-* **_`SHIFT_ALT_CTRL`_** represents **shift + alt + control**  
+* **_`NONE`_**`= ""`  
+Represents **no modifier**.
+
+* **_`SHIFT`_**`= "shift"`  
+Represents **shift**.
+
+* **_`ALT`_**`= "meta"`  
+Represents **alt**.
+
+* **_`CTRL`_**`= "ctrl"`  
+Represents **control**.
+ 
+* **_`SHIFT_ALT`_**`= "shift meta"`  
+Represents **shift + alt**.
+
+* **_`SHIFT_CTRL`_**`= "shift ctrl"`  
+Represents **shift + control**.
+
+* **_`ALT_CTRL`_**`= "meta ctrl"`  
+Represents **alt + control**.
+
+* **_`SHIFT_ALT_CTRL`_**`= "shift meta ctrl`  
+Represents **shift + alt + control**.
 
 
 ## Methods
