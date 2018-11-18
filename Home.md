@@ -18,4 +18,7 @@ A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) with additio
 * [**IntegerPicker**](./IntegerPicker)  
 A selector for integer numbers.
 
+* [**SelectableRow**](./SelectableRow)  
+Wraps urwid.Columns to make it selectable.
+
 
