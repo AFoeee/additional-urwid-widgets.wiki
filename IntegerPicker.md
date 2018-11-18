@@ -36,68 +36,68 @@ Serves as a selector for integer numbers.
 
 ### Mandatory parameters
 
-* **`value`**: _int_  
+* **_`value`_**: _int_  
 The initial value must be greater than or equal to `min_v` and less than or equal to `max_v`.
 
 ### Optional parameters
 
-* **`min_v`**`= (-sys.maxsize - 1)`: _int_   
+* **_`min_v`_**`= (-sys.maxsize - 1)`: _int_   
 The minimal value must be less than or equal to `max_v`.
 
-* **`max_v`**`= sys.maxsize`: _int_   
+* **_`max_v`_**`= sys.maxsize`: _int_   
 The maximal value must be greater than or equal to `min_v`.
 
-* **`step_len`**`= 1`: _int_  
+* **_`step_len`_**`= 1`: _int_  
 This specifies the amount by which the current value is reduced or increased when the **up** or **down** key is pressed.
 
-* **`jump_len`**`= 100`: _int_  
+* **_`jump_len`_**`= 100`: _int_  
 This specifies the amount by which the current value is reduced or increased when **page up/down** or **mouse wheel up/down** is inputted.
 
-* **`on_selection_change`**`= None`: _callable_ / _None_  
+* **_`on_selection_change`_**`= None`: _callable_ / _None_  
 A hook which is triggered when the current values changes.
 
-* **`initialization_is_selection_change`**`= False`: _bool_  
+* **_`initialization_is_selection_change`_**`= False`: _bool_  
 If `True`, the hook is executed right after the initialization.
 
-* **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+* **_`modifier_key`_**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, **up** becomes **ctrl up**.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
-* **`ascending`**`= True`: _bool_  
+* **_`ascending`_**`= True`: _bool_  
 If `True`, an upward input **decreases** the value.  
 If `False`, an upward input **increases** the value.
 
-* **`return_unused_navigation_input`**`= True`: _bool_  
+* **_`return_unused_navigation_input`_**`= True`: _bool_  
 If the minimum has been reached and an attempt is made to select an even smaller value, the input is normally not swallowed by the widget, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
-* **`topBar_align`**`= "center"`: _str_  
+* **_`topBar_align`_**`= "center"`: _str_  
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
-* **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
+* **_`topBar_endCovered_prop`_**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the current value is **not** the minimum / maximum. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+* **_`topBar_endExposed_prop`_**`= ("───", None, None)`: _indexable_  
 See parameter `topBar_endCovered_prop`. Defines the appearance of the bar at the top when the current value **is** the minimum / maximum.
 
-* **`bottomBar_align`**`= "center"`: _str_  
+* **_`bottomBar_align`_**`= "center"`: _str_  
 See parameter `topBar_align`.
 
-* **`bottomBar_endCovered_prop`**`= ("▼", None, None)`: _indexable_  
+* **_`bottomBar_endCovered_prop`_**`= ("▼", None, None)`: _indexable_  
 See parameter `topBar_endCovered_prop` (applied to the bottom).
 
-* **`bottomBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+* **_`bottomBar_endExposed_prop`_**`= ("───", None, None)`: _indexable_  
 See parameter `topBar_endExposed_prop` (applied to the bottom).
 
-* **`display_syntax`**`= "{}"`: _str_  
+* **_`display_syntax`_**`= "{}"`: _str_  
 The specified `str` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the current value, to allow formatting it. (See example [Display formatted value](#display-formatted-value).)  
 
-* **`display_align`**`= "center"`: _str_  
+* **_`display_align`_**`= "center"`: _str_  
 See parameter `topBar_align`.
 
-* **`display_prop`**`= None`: _indexable_  
+* **_`display_prop`_**`= None`: _indexable_  
 Defines the color scheme of the display part depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_offFocus")`.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
@@ -158,82 +158,82 @@ Changes the current value depending on the constructor parameter `ascending` and
 
 ## Variables
 
-* **`on_selection_change`**`= None`: _callable_ / _None_  
+* **_`on_selection_change`_**`= None`: _callable_ / _None_  
 See constructor parameter `on_selection_change`.
 
 ### Internal variables
 
-* **`_value`**: _int_  
+* **_`_value`_**: _int_  
 See constructor parameter `value`.
 
-* **`_minimum`**: _int_  
+* **_`_minimum`_**: _int_  
 See constructor parameter `min_v`.
 
-* **`_maximum`**: _int_  
+* **_`_maximum`_**: _int_  
 See constructor parameter `max_v`.
 
-* **`_step_len`**: _int_  
+* **_`_step_len`_**: _int_  
 See constructor parameter `step_len`.
 
-* **`_jump_len`**: _int_  
+* **_`_jump_len`_**: _int_  
 See constructor parameter `jump_len`.
 
-* **`_modifier_key`**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+* **_`_modifier_key`_**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 See constructor parameter `modifier_key`.
 
-* **`_ascending`**: _bool_  
+* **_`_ascending`_**: _bool_  
 See constructor parameter `ascending`.
 
-* **`_return_unused_navigation_input`**: _bool_  
+* **_`_return_unused_navigation_input`_**: _bool_  
 See constructor parameter `return_unused_navigation_input`.
 
-* **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+* **_`_top_bar`_**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an `urwid.AttrMap`.
 
-* **`_bottom_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+* **_`_bottom_bar`_**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 See variable `_top_bar`.
 
-* **`_topBar_endCovered_markup`**: _str_  
+* **_`_topBar_endCovered_markup`_**: _str_  
 The markup of the bar at the top when the first list item is **not** visible.
 
-* **`_topBar_endCovered_focus`**: _dict_  
+* **_`_topBar_endCovered_focus`_**: _dict_  
 During the initialization of [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap), the value can be passed as non-dict. After initializing, its value can be manipulated by passing a `dict`.  
 This is used to change the appearance of the bar at the top when the widget does **have** the focus.
 
-* **`_topBar_endCovered_offFocus`**: _dict_  
+* **_`_topBar_endCovered_offFocus`_**: _dict_  
 This is used to change the appearance of the bar at the top when the widget does **not** have the focus.
 
-* **`_topBar_endExposed_markup`**: _str_  
+* **_`_topBar_endExposed_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_topBar_endExposed_focus`**: _dict_  
+* **_`_topBar_endExposed_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_topBar_endExposed_offFocus`**: _dict_  
+* **_`_topBar_endExposed_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_bottomBar_endCovered_markup`**: _str_  
+* **_`_bottomBar_endCovered_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_bottomBar_endCovered_focus`**: _dict_  
+* **_`_bottomBar_endCovered_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_bottomBar_endCovered_offFocus`**: _dict_  
+* **_`_bottomBar_endCovered_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_bottomBar_endExposed_markup`**: _str_  
+* **_`_bottomBar_endExposed_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_bottomBar_endExposed_focus`**: _dict_  
+* **_`_bottomBar_endExposed_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_bottomBar_endExposed_offFocus`**: _dict_  
+* **_`_bottomBar_endExposed_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_display_syntax`**: _str_  
+* **_`_display_syntax`_**: _str_  
 See constructor parameter `display_syntax`.
 
-* **`_display`**: _[SelectableRow](./SelectableRow)_  
+* **_`_display`_**: _[SelectableRow](./SelectableRow)_  
 A `SelectableRow`, that is used to display the current value.
 
 
