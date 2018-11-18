@@ -1,6 +1,6 @@
 Serves as a selector for integer numbers. 
 
-![Demonstration of IndicativeListBox](https://camo.githubusercontent.com/777091efe54678ec43b5f08aa5e35f83f7ad0ba0/68747470733a2f2f692e696d6775722e636f6d2f323156316b6e682e706e67)
+![Demonstration of IntegerPicker](https://i.imgur.com/86PShOU.png)
 
 
 ***
@@ -304,7 +304,8 @@ To quit the test program, use `ctrl + c`.
 
 ## Minimal
 
-    ip = IntegerPicker(0)
+    ip = IntegerPicker(0,
+                       display_prop=("reveal_focus", None))    # By default, the widget is not highlighted!
 
 ![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
 
