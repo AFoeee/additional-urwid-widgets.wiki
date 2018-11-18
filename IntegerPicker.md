@@ -1,6 +1,6 @@
 Serves as a selector for integer numbers. 
 
-![Demonstration of IntegerPicker](https://i.imgur.com/86PShOU.png)
+![Demonstration of IntegerPicker](https://i.imgur.com/RK2k8sZ.png)
 
 
 ***
@@ -21,9 +21,10 @@ Serves as a selector for integer numbers.
    1. [Template](#template)
    2. [Minimal](#minimal)
    3. [Descending Order](#descending-order)
-   4. [Display formatted value](#display-formatted-value)
-   5. [Styled](#styled)
-   6. [In context with other widgets](#In-context-with-other-widgets)
+   4. [Change limits](#change-limits)
+   5. [Display formatted value](#display-formatted-value)
+   6. [Styled](#styled)
+   7. [In context with other widgets](#In-context-with-other-widgets)
 4. [Design Decisions](#design-decisions)
 
 
@@ -40,37 +41,46 @@ The initial value must be greater than or equal to `min_v` and less than or equa
 
 ### Optional parameters
 
-* **`position`**`= 0`: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
-Specifies the initial position. If the specified position is out of range, the next valid position is selected.
+* **`min_v`**`= (-sys.maxsize - 1)`: _int_   
+The minimal value must be less than or equal to `max_v`.
+
+* **`max_v`**`= sys.maxsize`: _int_   
+The maximal value must be greater than or equal to `min_v`.
+
+* **`step_len`**`= 1`: _int_  
+This specifies the amount by which the current value is reduced or increased when the `up`/`down` keys are pressed.
+
+* **`jump_len`**`= 100`: _int_  
+This specifies the amount by which the current value is reduced or increased when `page up/down` or `mouse wheel up/down` is inputted.
 
 * **`on_selection_change`**`= None`: _callable_ / _None_  
-A hook which is triggered when the selection changes.
+A hook which is triggered when the current values changes.
 
 * **`initialization_is_selection_change`**`= False`: _bool_  
-If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
+If `True`, the hook is executed right after the initialization.
 
 * **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, `"up"` becomes `"ctrl up"`.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
+* **`ascending`**`= True`: _bool_  
+If `True`, an upward input **decreases** the value.  
+If `False`, an upward input **increases** the value.
+
 * **`return_unused_navigation_input`**`= True`: _bool_  
-If the list item at the top is selected and you navigate further upwards, the input is normally not swallowed by the list box, but passed on so that other widgets can interpret it. This may result in transferring the focus.
+If the minimum has been reached and an attempt is made to select an even smaller value, the input is normally not swallowed by the widget, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
 * **`topBar_align`**`= "center"`: _str_  
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
+Defines the appearance of the bar at the top when the current value is **not** the minimum/maximum. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
-  * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the number of hidden elements above the visible section.  
-Of course, this can be ignored and characters like `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"` can be used instead.
+  * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
-Defines the appearance of the bar at the top when the first item **is** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
-  * `"text"` markup to be displayed.  
-  * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
+See parameter `topBar_endCovered_prop`. Defines the appearance of the bar at the top when the current value **is** the minimum/maximum.
 
 * **`bottomBar_align`**`= "center"`: _str_  
 See parameter `topBar_align`.
@@ -81,74 +91,45 @@ See parameter `topBar_endCovered_prop` (applied to the bottom).
 * **`bottomBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
 See parameter `topBar_endExposed_prop` (applied to the bottom).
 
-* **`highlight_offFocus`**`= None`: _str_ / _None_  
-Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)  
-Can be `None` or a `str` that corresponds to a palette entry.  
+* **`display_syntax`**`= "{}"`: _str_  
+The specified `str` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the current value, to allow formatting it.  
 
-* **`placeholder`**`= urwid.Filler(urwid.Text("Not enough space to display this widget.", align="center"))`:  _some_flow_widget_  
-If there is not enough space available to display the widget, this placeholder will be shown instead.  
-The minimum requirements are three rows (one for each bar and at least one to display the list items).
+* **`display_align`**`= "center"`: _str_  
+See parameter `topBar_align`.
+
+* **`display_prop`**`= None`: _indexable_  
+Defines the color scheme of the display part depending on whether the widget has the focus or not.  
+Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_focus")`.
+  * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 
 ## Methods
 
-* **`get_body()`** -> _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
-Returns the body of the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
+* **`get_value()`** -> _int_  
+Returns the selected value.
 
-* **`body_len()`** -> _int_  
-Convenience method, that returns the number of elements in the body.  
-If the body is empty, it returns `0`.
+* **`set_value(value)`** -> _None_  
+If the new value is within the valid range (min <= new_val <= max), the displayed value is changed to it.  
+If the new value is invalid, a ValueError is raised.
+  * **`value`**: _int_
 
-* **`rearmost_position()`** -> _int_  
-Convenience method, that returns the last valid index.  
-If the body is empty, it returns `-1`.
+* **`set_to_minimum()`** -> _None_  
+Convenience method, that changes the current value to the minimum.
 
-* **`body_is_empty()`** -> _bool_  
-Convenience method, that returns `True` if the body contains no elements.
+* **`set_to_maximum()`** -> _None_  
+Convenience method, that changes the current value to the maximum.
 
-* **`position_is_valid(position)`** -> _bool_  
-Convenience method, that returns `True` if the passed position is a valid index.
-  * **`position`**: _int_
+* **`set_minimum()`** -> _None_  
+Changes the minimum value. If the current value is less than the new minimum, `set_to_minimum()` is invoked.
 
-* **`get_item(position)`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
-Returns the list item at the specified position or `None` if there is no such item.
-  * **`position`**: _int_
+* **`set_maximum()`** -> _None_  
+Changes the maximum value. If the current value is greater than the new maximum, `set_to_maximum()` is invoked.
 
-* **`get_first_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
-Convenience method, that returns the first list item or `None` if the body is empty.
+* **`minimum_is_selected()`** -> _bool_  
+Convenience method, that returns `True` is the selected value is the minimum.
 
-* **`get_last_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
-Convenience method, that returns the last list item or `None` if the body is empty.
-
-* **`get_selected_item()`** -> _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_ / _None_  
-Returns the selected list item or `None` if the body is empty.
-
-* **`get_selected_position()`** -> _int_ / _None_  
-Returns the selected position or `None` if the body is empty.
-
-* **`first_item_is_selected()`** -> _bool_  
-Convenience method, that returns `True` if the first list item is selected.
-
-* **`last_item_is_selected()`** -> _bool_  
-Convenience method, that returns `True` if the last list item is selected.
-
-* **`set_body(body, *, alternative_position=None)`** -> _None_  
-Swaps the old body with a new one.  
-An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.  
-It's also possible to specify an alternative position. If this position is out of range, the nearest valid position is selected.  
-If `initialization_is_selection_change` was set in the constructor, this method triggers the `on_selection_change` hook.
-  * **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_
-  * **`alternative_position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_ / _None_  
-
-* **`select_item(position)`** -> _None_  
-Select the specified position. If the position is out of range, the nearest valid postion is selected.
-  * **`position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_
-
-* **`select_first_item()`** -> _None_  
-Convenience method, that selects the first list item.
-
-* **`select_last_item()`** -> _None_  
-Convenience method, that selects the last list item.
+* **`maximum_is_selected()`** -> _bool_  
+Convenience method, that returns `True` is the selected value is the maximum.
 
 ### Internal methods
 
@@ -163,7 +144,7 @@ Has been overridden to interpret additional keys and, if necessary, swallow unus
   * **`key`**: _str_
 
 * **`mouse_event(size, event, button, col, row, focus)`** -> _bool_  
-Has been overridden to use the modified size. In addition, logic for the navigation via mouse was implemented.
+Has been overridden to add the logic for the navigation via mouse.  
   * **`size`**: _iterable_
   * **`event`**: _str_
   * **`button`**: _int_
@@ -171,17 +152,9 @@ Has been overridden to use the modified size. In addition, logic for the navigat
   * **`row`**: _int_
   * **`focus`**: _bool_
 
-* **`_pass_key_to_original_widget(size, key)`** -> _str_ / _None_  
-Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) and, if necessary, swallows the result.
-  * **`size`**: _iterable_
-  * **`key`**: _str_
-
-* **`_get_nearest_valid_position(position)`** -> _int_  
-If the position is in range, it will be returned. If it is out of range, the nearest valid position will be returned.
-  * **`position`**: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_
-
-* **`_reset_highlighting()`** -> None  
-Resets the highlighted list item to its original value and causes the highlighting to be set again the next time `render()` is called.
+* **`_change_value(summand)`** -> _bool_  
+Changes the current value depending on the constructor parameter `ascending` and, if necessary, swallows the unused input.
+  * **`summand`**: _int_
 
 ## Variables
 
@@ -190,11 +163,26 @@ See constructor parameter `on_selection_change`.
 
 ### Internal variables
 
-* **`_initialization_is_selection_change`**: _bool_  
-See constructor parameter `initialization_is_selection_change`.
+* **`_value`**: _int_  
+See constructor parameter `value`.
+
+* **`_minimum`**: _int_  
+See constructor parameter `min_v`.
+
+* **`_maximum`**: _int_  
+See constructor parameter `max_v`.
+
+* **`_step_len`**: _int_  
+See constructor parameter `step_len`.
+
+* **`_jump_len`**: _int_  
+See constructor parameter `jump_len`.
 
 * **`_modifier_key`**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 See constructor parameter `modifier_key`.
+
+* **`_ascending`**: _bool_  
+See constructor parameter `ascending`.
 
 * **`_return_unused_navigation_input`**: _bool_  
 See constructor parameter `return_unused_navigation_input`.
@@ -242,15 +230,11 @@ See variable `_topBar_endCovered_focus`.
 * **`_bottomBar_endExposed_offFocus`**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_highlight_offFocus`**: _dict_  
-See variable `_topBar_endCovered_offFocus`.
+* **`_display_syntax`**: _str_  
+See constructor parameter `display_syntax`.
 
-* **`_last_focus_state`**: _bool_ / _None_  
-Stores the last focus state to prevent that changing the terminal size deletes the original appearance of a list item when off focus highlighted.  
-`None` represents the initialization value and indicates that an evaluation should be performed during rendering.
-
-* **`_original_item_attr_map`**: _dict_ / _None_  
-Stores the original appearance of the off focus highlighted list item.
+* **`_display`**: _[SelectableRow](./SelectableRow)_  
+A [`SelectableRow`](./SelectableRow) widget, that is used to display the current value.
 
 
 ***
@@ -258,12 +242,11 @@ Stores the original appearance of the off focus highlighted list item.
 
 # Controls
 
-* **`up`** (**↑**) or **`down`** (**↓**) to move one row.  
-Visible rows can also be **`left clicked`** to select them.
+* **`up`** (**↑**) or **`down`** (**↓**) to move `step_len`.  
 
-* **`page up/down`** or **`mouse wheel up/down`** to move one list box length.
+* **`page up/down`** or **`mouse wheel up/down`** to move `jump_len`.
 
-* **`home`** or **`end`** to jump to the corresponding end.
+* **`home`** or **`end`** to jump to the minimum/maximum.
 
 * The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See constructor parameter `modifier_key`.
 
@@ -307,15 +290,46 @@ To quit the test program, use `ctrl + c`.
     ip = IntegerPicker(0,
                        display_prop=("reveal_focus", None))    # By default, the widget is not highlighted!
 
-![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
+![Demonstration of example 'Minimal'](https://i.imgur.com/RK2k8sZ.png)
 
 ## Descending Order
 
+    ip = IntegerPicker(0,
+                       ascending=False,
+                       display_prop=("reveal_focus", None))    # By default, the widget is not highlighted!
+
+![Demonstration of example 'Descending Order'](https://i.imgur.com/0x8GECX.png)
+
+## Change limits
+
+    ip = IntegerPicker(0,
+                       min_v=0,
+                       max_v=99,
+                       display_prop=("reveal_focus", None))    # By default, the widget is not highlighted!
+
+![Demonstration of example 'Change limits'](https://i.imgur.com/XStRVEk.png)
+
 ## Display formatted value
 
+    ip = IntegerPicker(0,
+                       display_syntax="{:04,}",
+                       display_prop=("reveal_focus", None))    # By default, the widget is not highlighted!
+
+![Demonstration of example 'Display formatted value'](https://i.imgur.com/Sd7B5mO.png)
+
 ## Styled
+    ip = IntegerPicker(0,
+                       topBar_endCovered_prop=("ᐃ", "ip_barActive_focus", "ip_barActive_offFocus"),
+                       topBar_endExposed_prop=("───", "ip_barInactive_focus", "ip_barInactive_offFocus"), 
+                       bottomBar_endCovered_prop=("ᐁ", "ip_barActive_focus", "ip_barActive_offFocus"), 
+                       bottomBar_endExposed_prop=("───", "ip_barInactive_focus", "ip_barInactive_offFocus"),
+                       display_prop=("ip_display_focus", "ip_display_offFocus"))
+
+![Demonstration of example 'Styled'](https://i.imgur.com/r3lCsxn.png)
 
 ## In context with other widgets
+
+![Demonstration of example 'In context with other widgets']()
 
 
 ***
