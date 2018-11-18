@@ -75,7 +75,7 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the current value is **not** the minimum/maximum. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
@@ -99,7 +99,7 @@ See parameter `topBar_align`.
 
 * **`display_prop`**`= None`: _indexable_  
 Defines the color scheme of the display part depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_off_focus")`.
+Expects an `indexable` like `("palette_item_when_focus", "palette_item_when_offFocus")`.
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 
