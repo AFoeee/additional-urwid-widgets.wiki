@@ -1,4 +1,4 @@
-Wraps [`urwid.Columns`](http://urwid.org/reference/widget.html#columns) to make it selectable and add behavior.
+Wraps [`urwid.Columns`](http://urwid.org/reference/widget.html#columns) to make it selectable and adds behavior.
 
 ![Demonstration of SelectableRow](https://i.imgur.com/DxwUXHL.png)
 
