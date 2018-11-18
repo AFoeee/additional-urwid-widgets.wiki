@@ -35,7 +35,7 @@ https://stackoverflow.com/questions/52106244/how-do-you-combine-multiple-tui-for
 ### Mandatory parameters
 
 * **`contents`**: _list_like_object_  
-The elements are translated into [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, which form the contents of the columns.
+The elements are translated into [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, which form the content of the columns.
 
 ### Optional parameters
 
