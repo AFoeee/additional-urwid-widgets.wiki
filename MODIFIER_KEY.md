@@ -41,7 +41,7 @@ Represents **shift + control**.
 * **_`ALT_CTRL`_**`= "meta ctrl"`  
 Represents **alt + control**.
 
-* **_`SHIFT_ALT_CTRL`_**`= "shift meta ctrl`  
+* **_`SHIFT_ALT_CTRL`_**`= "shift meta ctrl"`  
 Represents **shift + alt + control**.
 
 
