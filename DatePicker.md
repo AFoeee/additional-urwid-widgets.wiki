@@ -79,7 +79,7 @@ That way the widget can be used in containers, even though those do use the same
 If the minimum value of a picker has been reached and an attempt is made to select an even smaller value, the input is not swallowed by the widget, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
 * **`year_jump_len`**`= 50`: _int_  
-The year picker is changed by this value when **page up/down**/**mouse wheel up/down** (+ modifier) is inputed.
+The year picker is changed by this value when **page up/down** or **mouse wheel up/down** (+ modifier) is inputed.
 
 * **`space_between`**`= 2`: _int_  
 The space between each picker.
