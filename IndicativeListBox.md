@@ -24,7 +24,7 @@ In addition, the behavior has been changed so that the widget is more useful in 
 3. [Examples](#examples)
    1. [Template](#template)
    2. [Minimal](#minimal)
-   3. [Display hidden items above/below](#display-hidden-items-abovebelow)
+   3. [Display items above/below](#display-items-abovebelow)
    4. [Styled](#styled)
    5. [Styled version in context with other widgets](#styled-version-in-context-with-other-widgets)
 4. [Design Decisions](#design-decisions)
@@ -341,7 +341,7 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 
 ![Demonstration of placeholder for 'Minimal'](https://i.imgur.com/Bbwh4z7.png)
 
-## Display hidden items above/below
+## Display items above/below
 
     ilb = IndicativeListBox(attr_body,
                             topBar_endCovered_prop=("{} above ...", None, None),
