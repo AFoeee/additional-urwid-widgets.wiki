@@ -64,14 +64,14 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the number of hidden elements above the visible section.  
 Of course, this can be ignored and characters like `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"` can be used instead.
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item **is** visible. There are two color schemes, depending on whether the widget has the focus or not.  
-Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
+Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` markup to be displayed.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
@@ -309,11 +309,11 @@ The following examples focus on the creation of `IndicativeListBox`. They are ac
     # Color schemes that specify the appearance off focus and on focus.
     PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
-               ("ilb_barActive_off_focus",   "light gray",       "dark gray"),
+               ("ilb_barActive_offFocus",   "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_off_focus", "black",            "dark gray"),
+               ("ilb_barInactive_offFocus", "black",            "dark gray"),
                ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_off_focus", "white",            "dark red"),
+               ("ilb_placeholder_offFocus", "white",            "dark red"),
                ("placeholder_style",         "white,bold",       "dark red")]
 
     # The list box is filled with buttons.
@@ -354,10 +354,10 @@ If there are not at least 3 rows available, the placeholder is shown instead.
     attr_placeholder = urwid.AttrMap(placeholder, "placeholder_style")
 
     ilb = IndicativeListBox(attr_body,
-                            topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
-                            topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
-                            bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
-                            bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
+                            topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_offFocus"),
+                            topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"), 
+                            bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_offFocus"), 
+                            bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"),
                             placeholder=attr_placeholder)
 
 ![Demonstration of example 'Styled'](https://i.imgur.com/EOE4uNT.png)
@@ -378,11 +378,11 @@ If there are not at least 3 rows available, the placeholder is shown instead.
     # Color schemes that specify the appearance off focus and on focus.
     PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
-               ("ilb_barActive_off_focus",   "light gray",       "dark gray"),
+               ("ilb_barActive_offFocus",   "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_off_focus", "black",            "dark gray"),
+               ("ilb_barInactive_offFocus", "black",            "dark gray"),
                ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_off_focus", "white",            "dark red"),
+               ("ilb_placeholder_offFocus", "white",            "dark red"),
                ("ilb_highlight_offFocus",   "black",            "dark cyan")]
 
     # The list box is filled with buttons.
@@ -395,10 +395,10 @@ If there are not at least 3 rows available, the placeholder is shown instead.
     ilb = ilb = IndicativeListBox(attr_body,
                                   modifier_key=MODIFIER_KEY.CTRL,
                                   return_unused_navigation_input=False,
-                                  topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_off_focus"),
-                                  topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"), 
-                                  bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_off_focus"), 
-                                  bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_off_focus"),
+                                  topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_offFocus"),
+                                  topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"), 
+                                  bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_offFocus"), 
+                                  bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"),
                                   highlight_offFocus="ilb_highlight_offFocus")
 
     pile = urwid.Pile([urwid.Text("The listbox responds only if 'ctrl' is pressed."),
