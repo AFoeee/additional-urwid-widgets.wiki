@@ -93,9 +93,6 @@ If there is not enough space available to display the widget, this placeholder w
 The minimum requirements are three rows (one for each bar and at least one to display the list items).
 
 
-***
-
-
 ## Enumerations
 
 ### IndicativeListBox.POSITION
@@ -113,8 +110,6 @@ Represents an index in the middle of the body.
 * **_`RANDOM`_**`= 3`  
 Represents a random index.
 
-
-***
 
 ## Methods
 
