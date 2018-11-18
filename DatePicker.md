@@ -296,11 +296,11 @@ The following examples focus on the creation of the `DatePicker`. They are actua
 
     PALETTE = [("reveal_focus",             "black",            "white"),
                ("dp_barActive_focus",       "light gray",       ""),
-               ("dp_barActive_offFocus",   "black",            ""),
+               ("dp_barActive_offFocus",    "black",            ""),
                ("dp_barInactive_focus",     "dark gray",        ""),
-               ("dp_barInactive_offFocus", "black",            ""),
+               ("dp_barInactive_offFocus",  "black",            ""),
                ("dp_highlight_focus",       "black",            "brown",   "standout"),
-               ("dp_highlight_offFocus",   "white",            "black")]
+               ("dp_highlight_offFocus",    "white",            "black")]
 
 
     # insert example here
