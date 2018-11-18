@@ -43,7 +43,7 @@ The elements are translated into [`urwid.Text`](http://urwid.org/reference/widge
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`on_select`**`= None`: _callable_ / _None_  
-A hook which defines the behavior that is executed when `enter` is pressed.
+A hook which defines the behavior that is executed when **enter** is pressed.
 
 
 ## Methods
@@ -87,7 +87,7 @@ The following examples focus on the creation of `SelectableRow`. They are actual
     loop = urwid.MainLoop(urwid.Filler(selectable_row, "top"))
     loop.run()
 
-To quit the test program, use `ctrl + c`.
+To quit the test program, press **ctrl + c**.
 
 ## Minimal
     selectable_row = SelectableRow(["col1", "col2", "col3", "col4"])
