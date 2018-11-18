@@ -48,7 +48,7 @@ The minimal value must be less than or equal to `max_v`.
 The maximal value must be greater than or equal to `min_v`.
 
 * **`step_len`**`= 1`: _int_  
-This specifies the amount by which the current value is reduced or increased when the **up**/**down** keys are pressed.
+This specifies the amount by which the current value is reduced or increased when the **up** or **down** key is pressed.
 
 * **`jump_len`**`= 100`: _int_  
 This specifies the amount by which the current value is reduced or increased when **page up/down** or **mouse wheel up/down** is inputted.
@@ -74,13 +74,13 @@ If the minimum has been reached and an attempt is made to select an even smaller
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
-Defines the appearance of the bar at the top when the current value is **not** the minimum/maximum. There are two color schemes, depending on whether the widget has the focus or not.  
+Defines the appearance of the bar at the top when the current value is **not** the minimum / maximum. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
-See parameter `topBar_endCovered_prop`. Defines the appearance of the bar at the top when the current value **is** the minimum/maximum.
+See parameter `topBar_endCovered_prop`. Defines the appearance of the bar at the top when the current value **is** the minimum / maximum.
 
 * **`bottomBar_align`**`= "center"`: _str_  
 See parameter `topBar_align`.
@@ -246,7 +246,7 @@ A `SelectableRow`, that is used to display the current value.
 
 * **page up/down** or **mouse wheel up/down** to move `jump_len`.
 
-* **home** or **end** to jump to the minimum/maximum.
+* **home** or **end** to jump to the minimum / maximum.
 
 * The behavior can be changed by passing a [`MODIFIER_KEY`](./MODIFIER_KEY) so that in addition to the navigation keys a corresponding modifier must be pressed. See constructor parameter `modifier_key`.
 
