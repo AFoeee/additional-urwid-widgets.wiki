@@ -38,57 +38,57 @@ In addition, the behavior has been changed so that the widget is more useful in 
 
 ### Mandatory parameters
 
-* **`body`**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
+* **_`body`_**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
 Does contain the list items and is simply passed to the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
 
 ### Optional parameters
 
-* **`position`**`= 0`: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
+* **_`position`_**`= 0`: _int_ / _[IndicativeListBox.POSITION](#indicativelistboxposition)_  
 Specifies the initial position. If the specified position is out of range, the next valid position is selected.
 
-* **`on_selection_change`**`= None`: _callable_ / _None_  
+* **_`on_selection_change`_**`= None`: _callable_ / _None_  
 A hook which is triggered when the selection changes.
 
-* **`initialization_is_selection_change`**`= False`: _bool_  
+* **_`initialization_is_selection_change`_**`= False`: _bool_  
 If `True`, the hook is executed right after the initialization and every time `set_body()` is called.
 
-* **`modifier_key`**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+* **_`modifier_key`_**`= MODIFIER_KEY.NONE`: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 Specifies a modifier that must be additionally pressed, so that the widget responds to input. For example, **up** becomes **ctrl up**.  
 That way the widget can be used in containers, even though those do use the same commands for navigation.
 
-* **`return_unused_navigation_input`**`= True`: _bool_  
+* **_`return_unused_navigation_input`_**`= True`: _bool_  
 If the list item at the top is selected and you navigate further upwards, the input is normally not swallowed by the list box, but passed on so that other widgets can interpret it. This may result in transferring the focus.
 
-* **`topBar_align`**`= "center"`: _str_  
+* **_`topBar_align`_**`= "center"`: _str_  
 Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 
-* **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
+* **_`topBar_endCovered_prop`_**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` is modified via [`str.format()`](https://docs.python.org/3.4/library/stdtypes.html#str.format). That way `"{}"` is replaced by the number of hidden elements above the visible section.  
 Of course, this can be ignored and characters like `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"` can be used instead.
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+* **_`topBar_endExposed_prop`_**`= ("───", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item **is** visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_offFocus")`.
   * `"text"` markup to be displayed.  
   * `"palette_entry_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
-* **`bottomBar_align`**`= "center"`: _str_  
+* **_`bottomBar_align`_**`= "center"`: _str_  
 See parameter `topBar_align`.
 
-* **`bottomBar_endCovered_prop`**`= ("▼", None, None)`: _indexable_  
+* **_`bottomBar_endCovered_prop`_**`= ("▼", None, None)`: _indexable_  
 See parameter `topBar_endCovered_prop` (applied to the bottom).
 
-* **`bottomBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
+* **_`bottomBar_endExposed_prop`_**`= ("───", None, None)`: _indexable_  
 See parameter `topBar_endExposed_prop` (applied to the bottom).
 
-* **`highlight_offFocus`**`= None`: _str_ / _None_  
+* **_`highlight_offFocus`_**`= None`: _str_ / _None_  
 Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)  
 Can be `None` or a `str` that corresponds to a palette entry.  
 
-* **`placeholder`**`= urwid.Filler(urwid.Text("Not enough space to display this widget.", align="center"))`:  _some_flow_widget_  
+* **_`placeholder`_**`= urwid.Filler(urwid.Text("Not enough space to display this widget.", align="center"))`:  _some_flow_widget_  
 If there is not enough space available to display the widget, this placeholder will be shown instead.  
 The minimum requirements are three rows (one for each bar and at least one to display the list items).
 
@@ -206,71 +206,71 @@ Resets the highlighted list item to its original value and causes the highlighti
 
 ## Variables
 
-* **`on_selection_change`**`= None`: _callable_ / _None_  
+* **_`on_selection_change`_**`= None`: _callable_ / _None_  
 See constructor parameter `on_selection_change`.
 
 ### Internal variables
 
-* **`_initialization_is_selection_change`**: _bool_  
+* **_`_initialization_is_selection_change`_**: _bool_  
 See constructor parameter `initialization_is_selection_change`.
 
-* **`_modifier_key`**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+* **_`_modifier_key`_**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
 See constructor parameter `modifier_key`.
 
-* **`_return_unused_navigation_input`**: _bool_  
+* **_`_return_unused_navigation_input`_**: _bool_  
 See constructor parameter `return_unused_navigation_input`.
 
-* **`_top_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+* **_`_top_bar`_**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an `urwid.AttrMap`.
 
-* **`_bottom_bar`**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
+* **_`_bottom_bar`_**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 See variable `_top_bar`.
 
-* **`_topBar_endCovered_markup`**: _str_  
+* **_`_topBar_endCovered_markup`_**: _str_  
 The markup of the bar at the top when the first list item is **not** visible.
 
-* **`_topBar_endCovered_focus`**: _dict_  
+* **_`_topBar_endCovered_focus`_**: _dict_  
 During the initialization of [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap), the value can be passed as non-dict. After initializing, its value can be manipulated by passing a `dict`.  
 This is used to change the appearance of the bar at the top when the widget does **have** the focus.
 
-* **`_topBar_endCovered_offFocus`**: _dict_  
+* **_`_topBar_endCovered_offFocus`_**: _dict_  
 This is used to change the appearance of the bar at the top when the widget does **not** have the focus.
 
-* **`_topBar_endExposed_markup`**: _str_  
+* **_`_topBar_endExposed_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_topBar_endExposed_focus`**: _dict_  
+* **_`_topBar_endExposed_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_topBar_endExposed_offFocus`**: _dict_  
+* **_`_topBar_endExposed_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_bottomBar_endCovered_markup`**: _str_  
+* **_`_bottomBar_endCovered_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_bottomBar_endCovered_focus`**: _dict_  
+* **_`_bottomBar_endCovered_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_bottomBar_endCovered_offFocus`**: _dict_  
+* **_`_bottomBar_endCovered_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_bottomBar_endExposed_markup`**: _str_  
+* **_`_bottomBar_endExposed_markup`_**: _str_  
 See variable `_topBar_endCovered_markup`.
 
-* **`_bottomBar_endExposed_focus`**: _dict_  
+* **_`_bottomBar_endExposed_focus`_**: _dict_  
 See variable `_topBar_endCovered_focus`.
 
-* **`_bottomBar_endExposed_offFocus`**: _dict_  
+* **_`_bottomBar_endExposed_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_highlight_offFocus`**: _dict_  
+* **_`_highlight_offFocus`_**: _dict_  
 See variable `_topBar_endCovered_offFocus`.
 
-* **`_last_focus_state`**: _bool_ / _None_  
+* **_`_last_focus_state`_**: _bool_ / _None_  
 Stores the last focus state to prevent that changing the terminal size deletes the original appearance of a list item when off focus highlighted.  
 `None` represents the initialization value and indicates that an evaluation should be performed during rendering.
 
-* **`_original_item_attr_map`**: _dict_ / _None_  
+* **_`_original_item_attr_map`_**: _dict_ / _None_  
 Stores the original appearance of the off focus highlighted list item.
 
 
