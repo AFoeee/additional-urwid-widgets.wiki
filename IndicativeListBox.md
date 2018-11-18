@@ -309,11 +309,11 @@ The following examples focus on the creation of `IndicativeListBox`. They are ac
     # Color schemes that specify the appearance off focus and on focus.
     PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
-               ("ilb_barActive_offFocus",   "light gray",       "dark gray"),
+               ("ilb_barActive_offFocus",    "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_offFocus", "black",            "dark gray"),
+               ("ilb_barInactive_offFocus",  "black",            "dark gray"),
                ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_offFocus", "white",            "dark red"),
+               ("ilb_placeholder_offFocus",  "white",            "dark red"),
                ("placeholder_style",         "white,bold",       "dark red")]
 
     # The list box is filled with buttons.
@@ -378,12 +378,12 @@ If there are not at least 3 rows available, the placeholder is shown instead.
     # Color schemes that specify the appearance off focus and on focus.
     PALETTE = [("reveal_focus",              "black",            "light cyan",   "standout"),
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
-               ("ilb_barActive_offFocus",   "light gray",       "dark gray"),
+               ("ilb_barActive_offFocus",    "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_offFocus", "black",            "dark gray"),
+               ("ilb_barInactive_offFocus",  "black",            "dark gray"),
                ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_offFocus", "white",            "dark red"),
-               ("ilb_highlight_offFocus",   "black",            "dark cyan")]
+               ("ilb_placeholder_offFocus",  "white",            "dark red"),
+               ("ilb_highlight_offFocus",    "black",            "dark cyan")]
 
     # The list box is filled with buttons.
     body = [urwid.Button(letter) for letter in "abcdefghijklmnopqrstuvwxyz"]
