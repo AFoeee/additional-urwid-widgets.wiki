@@ -101,7 +101,7 @@ See parameter `year_align`.
 * **`topBar_endCovered_prop`**`= ("▲", None, None)`: _indexable_  
 Defines the appearance of the bar at the top when the first item is **not** visible. There are two color schemes, depending on whether the widget has the focus or not.  
 Expects an `indexable` like `("text", "palette_entry_when_focus", "palette_entry_when_off_focus")`.
-  * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"``.  
+  * `"text"` embraces characters such as `"▼▲"`, `"ᐁᐃ"`, `"↓↑"`, `"⇩⇧"` or `"⬇⬆"`.  
   * `"palette_item_when_*"` can be `None` or a `str` that corresponds to a palette entry.
 
 * **`topBar_endExposed_prop`**`= ("───", None, None)`: _indexable_  
