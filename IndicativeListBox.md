@@ -421,7 +421,7 @@ Therefore, the off-focus highlighting is implemented by temporarily changing the
 
 * For convenience, positions that are out of range do not result in exceptions when selecting. Instead, the nearest valid position is used. (Negative values result in 0. Too large values result in the last index.)
 
-* The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, that are wrapped in [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
+* The bars are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, that are wrapped in [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
 
 * The change of the appearance takes place in the `render()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
 
