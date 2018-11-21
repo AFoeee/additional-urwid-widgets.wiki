@@ -39,7 +39,7 @@ In addition, the behavior has been changed so that the widget is more useful in 
 ### Mandatory parameters
 
 * **_`body`_**: _list_like_object_ / _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
-Does contain the list items and is simply passed to the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
+Does contain the list items.
 
 ### Optional parameters
 
@@ -88,10 +88,6 @@ See parameter `topBar_endExposed_prop` (applied to the bottom).
 Defines the color scheme of the selected list item when the widget does not have the focus. (Normally, the selection would only be highlighted as long as the widget has the focus.)  
 Can be `None` or a `str` that corresponds to a palette entry.  
 
-* **_`placeholder`_**`= urwid.Filler(urwid.Text("Not enough space to display this widget.", align="center"))`:  _some_flow_widget_  
-If there is not enough space available to display the widget, this placeholder will be shown instead.  
-The minimum requirements are three rows (one for each bar and at least one to display the list items).
-
 
 ## Enumerations
 
@@ -114,7 +110,7 @@ Represents a random index.
 ## Methods
 
 * **`get_body()`** -> _[urwid.ListWalker](http://urwid.org/reference/list_walkers.html#listwalker)_  
-Returns the body of the wrapped [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
+Returns the body of the contained [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox).
 
 * **`body_len()`** -> _int_  
 Convenience method, that returns the number of elements in the body.  
@@ -154,7 +150,7 @@ Convenience method, that returns `True` if the first list item is selected.
 Convenience method, that returns `True` if the last list item is selected.
 
 * **`set_body(body, *, alternative_position=None)`** -> _None_  
-Swaps the old body with a new one.  
+Swaps the old list body with a new one.  
 An attempt is made to keep the currently selected position. If not possible the nearest valid position is selected.  
 It's also possible to specify an alternative position. If this position is out of range, the nearest valid position is selected.  
 If `initialization_is_selection_change` was set in the constructor, this method triggers the `on_selection_change` hook.
@@ -174,7 +170,7 @@ Convenience method, that selects the last list item.
 ### Internal methods
 
 * **`render(size, focus=False)`** -> _[urwid.Canvas](http://urwid.org/reference/canvas.html#canvas)_  
-Has been overridden to perform the appearance update and add the bars.
+Has been overridden to perform the appearance update.
   * **`size`**: _iterable_
   * **`focus`**: _bool_
 
@@ -192,8 +188,8 @@ Has been overridden to use the modified size. In addition, logic for the navigat
   * **`row`**: _int_
   * **`focus`**: _bool_
 
-* **`_pass_key_to_original_widget(size, key)`** -> _str_ / _None_  
-Passes keystrokes to the original [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) and, if necessary, swallows the result.
+* **`_pass_key_to_contained_listbox(size, key)`** -> _str_ / _None_  
+Passes keystrokes to the contained [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) and, if necessary, swallows the result.
   * **`size`**: _iterable_
   * **`key`**: _str_
 
@@ -211,14 +207,8 @@ See constructor parameter `on_selection_change`.
 
 ### Internal variables
 
-* **_`_initialization_is_selection_change`_**: _bool_  
-See constructor parameter `initialization_is_selection_change`.
-
-* **_`_modifier_key`_**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
-See constructor parameter `modifier_key`.
-
-* **_`_return_unused_navigation_input`_**: _bool_  
-See constructor parameter `return_unused_navigation_input`.
+* **_`_listbox`_**: _[urwid.ListBox](http://urwid.org/reference/widget.html#listbox)_  
+The contained `urwid.ListBox`.
 
 * **_`_top_bar`_**: _[urwid.AttrMap](http://urwid.org/reference/widget.html#attrmap)_  
 A [`urwid.Text`](http://urwid.org/reference/widget.html#text) widget, which is wrapped in an `urwid.AttrMap`.
@@ -273,6 +263,15 @@ Stores the last focus state to prevent that changing the terminal size deletes t
 * **_`_original_item_attr_map`_**: _dict_ / _None_  
 Stores the original appearance of the off focus highlighted list item.
 
+* **_`_initialization_is_selection_change`_**: _bool_  
+See constructor parameter `initialization_is_selection_change`.
+
+* **_`_modifier_key`_**: _[MODIFIER_KEY](./MODIFIER_KEY)_  
+See constructor parameter `modifier_key`.
+
+* **_`_return_unused_navigation_input`_**: _bool_  
+See constructor parameter `return_unused_navigation_input`.
+
 
 ***
 
@@ -311,10 +310,7 @@ The following examples focus on the creation of `IndicativeListBox`. They are ac
                ("ilb_barActive_focus",       "dark cyan",        "light gray"),
                ("ilb_barActive_offFocus",    "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
-               ("ilb_barInactive_offFocus",  "black",            "dark gray"),
-               ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_offFocus",  "white",            "dark red"),
-               ("placeholder_style",         "white,bold",       "dark red")]
+               ("ilb_barInactive_offFocus",  "black",            "dark gray")]
 
     # The list box is filled with buttons.
     body = [urwid.Button(letter) for letter in "abcdefghijklmnopqrstuvwxyz"]
@@ -337,10 +333,6 @@ To quit the test program, press **ctrl + c**.
 
 ![Demonstration of example 'Minimal'](https://i.imgur.com/21V1knh.png)
 
-If there are not at least 3 rows available, the placeholder is shown instead.  
-
-![Demonstration of placeholder for 'Minimal'](https://i.imgur.com/Bbwh4z7.png)
-
 ## Display items above/below
 
     ilb = IndicativeListBox(attr_body,
@@ -350,21 +342,13 @@ If there are not at least 3 rows available, the placeholder is shown instead.
 ![Demonstraion of example 'Display hidden items above/below'](https://i.imgur.com/1zEtKn9.png)
 
 ## Styled
-    placeholder = urwid.Filler(urwid.Text("something went wrong!", "center"))
-    attr_placeholder = urwid.AttrMap(placeholder, "placeholder_style")
-
     ilb = IndicativeListBox(attr_body,
                             topBar_endCovered_prop=("ᐃ", "ilb_barActive_focus", "ilb_barActive_offFocus"),
                             topBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"), 
                             bottomBar_endCovered_prop=("ᐁ", "ilb_barActive_focus", "ilb_barActive_offFocus"), 
-                            bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"),
-                            placeholder=attr_placeholder)
+                            bottomBar_endExposed_prop=("───", "ilb_barInactive_focus", "ilb_barInactive_offFocus"))
 
 ![Demonstration of example 'Styled'](https://i.imgur.com/EOE4uNT.png)
-
-If there are not at least 3 rows available, the placeholder is shown instead.  
-
-![Demonstraion of placeholder for 'Styled'](https://i.imgur.com/JZPCO3x.png)
 
 
 ## Styled version in context with other widgets
@@ -383,8 +367,6 @@ This example is not executed in the context described above, but stands alone.
                ("ilb_barActive_offFocus",    "light gray",       "dark gray"),
                ("ilb_barInactive_focus",     "light cyan",       "dark gray"),
                ("ilb_barInactive_offFocus",  "black",            "dark gray"),
-               ("ilb_placeholder_focus",     "white,bold",       "dark red"),
-               ("ilb_placeholder_offFocus",  "white",            "dark red"),
                ("ilb_highlight_offFocus",    "black",            "dark cyan")]
 
     # The list box is filled with buttons.
@@ -440,11 +422,6 @@ Therefore, the off-focus highlighting is implemented by temporarily changing the
 * For convenience, positions that are out of range do not result in exceptions when selecting. Instead, the nearest valid position is used. (Negative values result in 0. Too large values result in the last index.)
 
 * The bars indicating that some elements are currently out of view are really just [`urwid.Text`](http://urwid.org/reference/widget.html#text) widgets, that are wrapped in [`urwid.AttrMap`](http://urwid.org/reference/widget.html#attrmap).
-
-* The minimum space for `IndicativeListBox` are at least 3 rows. These result from one line per bar and at least 1 line to display the list entries.  
-If fewer lines are available, a placeholder is displayed instead.
-
-* When the placeholder is displayed, all input is refused so that it can be interpreted by other widgets.
 
 * The change of the appearance takes place in the `render()` method. That way it is possible to respond dynamically to changes in the size of the terminal.
 
