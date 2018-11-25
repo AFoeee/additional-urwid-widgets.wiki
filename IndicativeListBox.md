@@ -167,6 +167,15 @@ Convenience method, that selects the first list item.
 * **`select_last_item()`** -> _None_  
 Convenience method, that selects the last list item.
 
+* **`delete_position(position)`** -> _None_  
+Deletes the list item at the specified position. 
+  * **`position`**: _int_
+
+* **`delete_item(item)`** -> _None_  
+Searches for the specified item and deletes it.  
+If not found, a `ValueError` is raised. 
+  * **`item`**: _some_widget_
+
 ### Internal methods
 
 * **`render(size, focus=False)`** -> _[urwid.Canvas](http://urwid.org/reference/canvas.html#canvas)_  
