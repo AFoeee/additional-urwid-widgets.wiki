@@ -171,10 +171,9 @@ Convenience method, that selects the last list item.
 Deletes the list item at the specified position. 
   * **`position`**: _int_
 
-* **`delete_item(item)`** -> _None_  
-Searches for the specified item and deletes it.  
-If not found, a `ValueError` is raised. 
-  * **`item`**: _some_widget_
+* **`delete_selected_position()`** -> _None_  
+Deletes the selected list item if there is one.  
+In the case that the body is empty nothing is done.
 
 ### Internal methods
 
