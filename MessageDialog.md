@@ -1,4 +1,4 @@
-Wraps [`urwid.Overlay`](http://urwid.org/reference/widget.html#overlay) to show an message and expects a reaction from the user.
+Wraps [`urwid.Overlay`](http://urwid.org/reference/widget.html#overlay) to show a message and expects a reaction from the user.
 
 ![Demonstration of SelectableRow](https://i.imgur.com/DxwUXHL.png) 
 
