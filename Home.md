@@ -18,7 +18,7 @@ A [`urwid.ListBox`](http://urwid.org/reference/widget.html#listbox) with additio
 * [**IntegerPicker**](./IntegerPicker)  
 A selector for integer numbers.
 
-* [**MessageDialog**](./MessageDialog)
+* [**MessageDialog**](./MessageDialog)  
 Wraps [`urwid.Overlay`](http://urwid.org/reference/widget.html#overlay) to show an message and expects a reaction from the user.
 
 * [**SelectableRow**](./SelectableRow)  
