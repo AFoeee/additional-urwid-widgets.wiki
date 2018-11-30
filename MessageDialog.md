@@ -21,6 +21,7 @@ Wraps [`urwid.Overlay`](http://urwid.org/reference/widget.html#overlay) to show 
    4. [Colored text](#colored-text)
    5. [Confirm Dialog](#confirm-dialog)
    6. [Other background](#other-background)
+3. [Design Decisions](#design-decisions)
 
 
 ***
@@ -151,12 +152,13 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
     contents = [text_1, text_2, text_3]
 
     btns = [urwid.AttrMap(btn, "", "highlight")
-            for btn in (cancel, ok)]
+            for btn in (cancel,)]
         
     size = (50, 7)
 
     msg_dialog = MessageDialog(contents, btns, size)
 
+![Demonstration of example 'Minimal'](https://i.imgur.com/bawUAJP.png)
 
 ## With title
 
@@ -170,6 +172,8 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
     msg_dialog = MessageDialog(contents, btns, overlay_size,
                                title="Some title...")
 
+![Demonstration of example 'With title'](https://i.imgur.com/wRFPFy2.png)
+
 ## Colored text
 
     contents = [text_1, ("blue_text", text_2), ("red_text", text_3)]
@@ -180,6 +184,8 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
     overlay_size = (50, 7)
 
     msg_dialog = MessageDialog(contents, btns, overlay_size)
+
+![Demonstration of example 'Colored text'](https://i.imgur.com/tvW4vOz.png)
 
 ## Confirm Dialog
 
@@ -192,6 +198,8 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
 
     msg_dialog = MessageDialog(contents, btns, overlay_size)
 
+![Demonstration of example 'Confirm Dialog'](https://i.imgur.com/IObKcv6.png)
+
 ## Other background
 
     contents = [text_1, text_2, text_3]
@@ -203,3 +211,13 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
 
     msg_dialog = MessageDialog(contents, btns, overlay_size,
                                background=self.main_widget)
+
+![Demonstration of example 'Other background'](https://i.imgur.com/fhtc6A6.png)
+
+
+***
+
+
+# Design decisions
+
+* Th
