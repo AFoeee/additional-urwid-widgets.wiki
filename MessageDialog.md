@@ -115,9 +115,9 @@ The following examples focus on the creation of `MessageDialog`. They are actual
                                        unhandled_input=self.keypress)
 
         def show_message_dialog(self, btn):
-            text_1 = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr."
-            text_2 = "Sed diam nonumy eirmod tempor invidunt ut labore et dolore."
-            text_3 = "Magna aliquyam erat, sed diam voluptua. At vero eos et accusam."
+            text_1 = "Lorem ipsum dolor sit amet, consetetur sadips."
+            text_2 = "Sed diam nonumy eirmod tempor invidunt ut lab."
+            text_3 = "Magna aliquyam erat, sed diam voluptua at ver."
 
             cancel = urwid.Button("Cancel", self.show_main)
             ok = urwid.Button("OK", self.execute_logic)
