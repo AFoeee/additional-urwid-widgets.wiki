@@ -18,8 +18,9 @@ Wraps [`urwid.Overlay`](http://urwid.org/reference/widget.html#overlay) to show 
    1. [Template](#template)
    2. [Minimal](#minimal)
    3. [With title](#with-title)
-   4. [Confirm Dialog](#confirm-dialog)
-   5. [Other background](#other-background)
+   4. [Colored text](#colored-text)
+   5. [Confirm Dialog](#confirm-dialog)
+   6. [Other background](#other-background)
 
 
 ***
@@ -88,20 +89,117 @@ The following examples focus on the creation of `MessageDialog`. They are actual
     #! /usr/bin/env python3
     # -*- coding: utf-8 -*-
 
-    from additional_urwid_widgets import SelectableRow        # installed via pip
-    import urwid                                              # installed via pip
 
-    # insert example here
+    from additional_urwid_widgets import MessageDialog      # installed via pip
+    import urwid                                            # installed via pip
 
-    loop = urwid.MainLoop(urwid.Filler(selectable_row, "top"))
-    loop.run()
 
-To quit the test program, press **ctrl + c**.
+    # Color schemes that specify the appearance.
+    PALETTE = [
+        ("highlight", "black",      "white"),
+        ("blue_text", "light blue", ""),
+        ("red_text",  "light red",  ""),
+    ]
+
+
+    class Test():
+        def __init__(self):
+            btn = urwid.Button("press 'enter'...", self.show_message_dialog)
+            btn_attr = urwid.AttrMap(btn, "", "highlight")
+
+            self.main_widget = urwid.Filler(btn_attr)
+
+            self.loop = urwid.MainLoop(self.main_widget,
+                                       palette=PALETTE,
+                                       unhandled_input=self.keypress)
+
+        def show_message_dialog(self, btn):
+            text_1 = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr."
+            text_2 = "Sed diam nonumy eirmod tempor invidunt ut labore et dolore."
+            text_3 = "Magna aliquyam erat, sed diam voluptua. At vero eos et accusam."
+
+            cancel = urwid.Button("Cancel", self.show_main)
+            ok = urwid.Button("OK", self.execute_logic)
+
+            # insert example here
+
+            self.loop.widget = msg_dialog
+
+        def show_main(self, key=None):
+            self.loop.widget = self.main_widget
+
+        def execute_logic(self, key):
+            # some logic
+
+            self.show_main()
+
+        def start(self):
+            self.loop.run()
+
+        def keypress(self, key):
+            if key in ("q", "Q", "esc"):
+                raise urwid.ExitMainLoop()
+
+
+    test = Test()
+    test.start()
+
+To quit the test program, press **q**, **esc** or use **ctrl + c**.
 
 ## Minimal
 
+    contents = [text_1, text_2, text_3]
+
+    btns = [urwid.AttrMap(btn, "", "highlight")
+            for btn in (cancel, ok)]
+        
+    size = (50, 7)
+
+    msg_dialog = MessageDialog(contents, btns, size)
+
+
 ## With title
+
+    contents = [text_1, text_2, text_3]
+
+    btns = [urwid.AttrMap(btn, "", "highlight")
+            for btn in (cancel,)]
+        
+    overlay_size = (50, 7)
+
+    msg_dialog = MessageDialog(contents, btns, overlay_size,
+                               title="Some title...")
+
+## Colored text
+
+    contents = [text_1, ("blue_text", text_2), ("red_text", text_3)]
+
+    btns = [urwid.AttrMap(btn, "", "highlight")
+            for btn in (cancel,)]
+        
+    overlay_size = (50, 7)
+
+    msg_dialog = MessageDialog(contents, btns, overlay_size)
 
 ## Confirm Dialog
 
+    contents = [text_1, text_2, text_3]
+
+    btns = [urwid.AttrMap(btn, "", "highlight")
+            for btn in (cancel, ok)]
+        
+    overlay_size = (50, 7)
+
+    msg_dialog = MessageDialog(contents, btns, overlay_size)
+
 ## Other background
+
+    contents = [text_1, text_2, text_3]
+
+    btns = [urwid.AttrMap(btn, "", "highlight")
+            for btn in (cancel,)]
+        
+    overlay_size = (50, 7)
+
+    msg_dialog = MessageDialog(contents, btns, overlay_size,
+                               background=self.main_widget)
