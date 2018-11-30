@@ -63,7 +63,7 @@ The widget that is displayed below the overlay.
 An `indexable` that holds the horizontal and vertical alignments of the overlay.
 
 * **_`overlay_min_size`_**`= (None, None)`: _indexable_  
-An `indexable` that holds the minimal width and height of the overlay.
+An `indexable` that holds the **minimal** `width` and `height` of the overlay.
 
 * **_`left`_**`= 0`: _int_  
 Padding on the left hand side.
@@ -220,4 +220,4 @@ To quit the test program, press **q**, **esc** or use **ctrl + c**.
 
 # Design decisions
 
-* Th
+* Since an overlay that displays a brief message is often needed, this widget provides a basic implementation for that.
