@@ -45,6 +45,9 @@ Text alignment mode – typically `"left"`, `"center"` or `"right"`.
 * **_`on_select`_**`= None`: _callable_ / _None_  
 A hook which defines the behavior that is executed when **enter** is pressed.
 
+* **_`space_between`_**: _int_
+The number of spaces between the columns.
+
 
 ## Methods
 
